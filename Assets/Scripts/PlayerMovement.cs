@@ -14,7 +14,7 @@ public class PlayerMovement : MonoBehaviour
     {
         PlayableCharacters.Add(Finn);
         PlayableCharacters.Add(Bubblegum);
-       // Player = Finn;
+        Player = Finn;
     }
 
     // Update is called once per frame
