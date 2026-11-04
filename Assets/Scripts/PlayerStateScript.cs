@@ -28,7 +28,7 @@ public class PlayerStateScript : MonoBehaviour
     {
         State = PlayerState.Idle;
 
-        if (Keyboard.current.spaceKey.isPressed)
+        if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             State = PlayerState.Jumping;
             Debug.Log("SpaceBar was pressed!");
