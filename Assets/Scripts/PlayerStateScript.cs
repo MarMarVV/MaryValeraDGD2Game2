@@ -26,11 +26,24 @@ public class PlayerStateScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        State = PlayerState.Idle;
 
         if (Keyboard.current.spaceKey.isPressed)
         {
             State = PlayerState.Jumping;
             Debug.Log("SpaceBar was pressed!");
+        }
+        if(Keyboard.current.wKey.isPressed){
+             State = PlayerState.Walking;
+        }
+        if(Keyboard.current.sKey.isPressed){
+             State = PlayerState.Walking;
+        }
+        if(Keyboard.current.aKey.isPressed){
+             State = PlayerState.Walking;
+        }
+        if(Keyboard.current.dKey.isPressed){
+             State = PlayerState.Walking;
         }
         SetState(s);
     }

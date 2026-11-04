@@ -790,18 +790,44 @@ PrefabInstance:
       propertyPath: m_Name
       value: Idle
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 83d38ac748dbd274cbd0a975ce0075a6, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 725678ca0c0dad14d8fb5d2c98fb76b1, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: -8700617353114198275, guid: 83d38ac748dbd274cbd0a975ce0075a6, type: 3}
     - {fileID: 65702495048144492, guid: 83d38ac748dbd274cbd0a975ce0075a6, type: 3}
+    - {fileID: 8821623529969584324, guid: 83d38ac748dbd274cbd0a975ce0075a6, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 83d38ac748dbd274cbd0a975ce0075a6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 484395112}
   m_SourcePrefab: {fileID: 100100000, guid: 83d38ac748dbd274cbd0a975ce0075a6, type: 3}
 --- !u!1 &484395110 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 83d38ac748dbd274cbd0a975ce0075a6, type: 3}
   m_PrefabInstance: {fileID: 484395109}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &484395112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 484395110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a1e2639bbe68d44aba0f1b4c4bdb178, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStateScript
+  Atk: 0
+  Def: 0
+  Spd: 0
+  Health: 0
+  AnimationCurrent: {fileID: 0}
+  State: 0
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
