@@ -1,7 +1,10 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public class NPCAiScript : MonoBehaviour
 {
+    public NavMeshAgent Enemy;
+    public Transform PlayableCharacters;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -11,6 +14,6 @@ public class NPCAiScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+    Enemy.SetDestination(PlayableCharacters.position);    
     }
 }
