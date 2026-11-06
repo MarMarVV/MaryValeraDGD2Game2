@@ -347,6 +347,7 @@ MonoBehaviour:
   Health: 0
   AnimationCurrent: {fileID: 0}
   State: 0
+  PlayerMoveScript: {fileID: 299668463}
 --- !u!95 &299668469
 Animator:
   serializedVersion: 7

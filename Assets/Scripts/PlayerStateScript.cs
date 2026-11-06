@@ -5,10 +5,10 @@ public class PlayerStateScript : MonoBehaviour
 {
     //Stats
 
-    public int Atk;
-    public int Def;
-    public int Spd;
-    public int Health;
+    public int Atk = 0;
+    public int Def = 0;
+    public int Spd = 0;
+    public int Health = 0;
     //Need a defult that update running setstate can refer to 
     PlayerState s = PlayerState.Idle;
     //Goal: Have state machine swap animations which reference not only finn but the other characters as well
@@ -16,6 +16,8 @@ public class PlayerStateScript : MonoBehaviour
 
     public Animator AnimationCurrent;
     public PlayerState State;
+
+    public PlayerMovement PlayerMoveScript;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -28,7 +30,7 @@ public class PlayerStateScript : MonoBehaviour
     {
         State = PlayerState.Idle;
 
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        if (Keyboard.current.spaceKey.isPressed)
         {
             State = PlayerState.Jumping;
             Debug.Log("SpaceBar was pressed!");
@@ -46,6 +48,16 @@ public class PlayerStateScript : MonoBehaviour
              State = PlayerState.Walking;
         }
         SetState(s);
+
+        if(PlayerMoveScript.PlayableCharacters[0]){
+            FinnsControls();
+            Debug.Log("Finns Controls");
+        }
+        if(PlayerMoveScript.PlayableCharacters[1]){
+            BubbleGumsControls();
+            Debug.Log("BubbleGum Controls");
+        }
+        
     }
     //Referencing Mishas Code
     public void SetState(PlayerState s)

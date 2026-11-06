@@ -9,6 +9,7 @@ public class PlayerMovement : MonoBehaviour
     public List<GameObject> PlayableCharacters = new List<GameObject>();
     public Camera PlayerPOV;
     public GameObject PlayerObject;
+    
     public int Index = 0;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -21,7 +22,7 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         //CharacterSelection
-        if(Keyboard.current.eKey.isPressed){
+        if(Keyboard.current.eKey.wasPressedThisFrame){
                 Player = PlayableCharacters[Index];
                 Debug.Log(PlayableCharacters[Index]);
                 Index++;
@@ -58,6 +59,7 @@ public class PlayerMovement : MonoBehaviour
        //Cursor.lockState = CursorLockMode.Locked;
     //PlayerObject + Camera Position Respective to PlayableCharacter
     PlayerObject.transform.position = new Vector3(Player.transform.position.x -15f,Player.transform.position.y +12.28f, Player.transform.position.z);
+    Player.transform.rotation = Quaternion.Euler(0,MouseY,0);
 
       //  Player.BoxCollider = PlayableCharacters[Index].BoxCollider;
     }
