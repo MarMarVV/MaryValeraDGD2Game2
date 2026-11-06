@@ -32,20 +32,20 @@ public class PlayerStateScript : MonoBehaviour
 
         if (Keyboard.current.spaceKey.isPressed)
         {
-            State = PlayerState.Jumping;
+            PState = PlayerState.Jumping;
             Debug.Log("SpaceBar was pressed!");
         }
         if(Keyboard.current.wKey.isPressed){
-             State = PlayerState.Walking;
+             PState = PlayerState.Walking;
         }
         if(Keyboard.current.sKey.isPressed){
-             State = PlayerState.Walking;
+             PState = PlayerState.Walking;
         }
         if(Keyboard.current.aKey.isPressed){
-             State = PlayerState.Walking;
+             PState = PlayerState.Walking;
         }
         if(Keyboard.current.dKey.isPressed){
-             State = PlayerState.Walking;
+             PState = PlayerState.Walking;
         }
         SetState(s);
 
@@ -63,19 +63,19 @@ public class PlayerStateScript : MonoBehaviour
     public void SetState(PlayerState s)
     {
         Debug.Log("SetState is running");
-        if(State == PlayerState.Idle)
+        if(PState == PlayerState.Idle)
         {
             AnimationCurrent.Play("Idle");
         }
-        if (State == PlayerState.Walking)
+        if (PState == PlayerState.Walking)
         {
             AnimationCurrent.Play("Walking");
         }
-        if (State == PlayerState.Jumping)
+        if (PState == PlayerState.Jumping)
         {
             AnimationCurrent.Play("Jumping");
         }
-        if (State == PlayerState.SwordSwipe)
+        if (PState == PlayerState.SwordSwipe)
         {
             AnimationCurrent.Play("SwordSwipe");
         }
