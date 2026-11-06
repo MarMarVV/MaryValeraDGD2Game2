@@ -15,7 +15,7 @@ public class PlayerStateScript : MonoBehaviour
     //Reference different inputs from a state machine , oncollision swaps characters.
 
     public Animator AnimationCurrent;
-    public PlayerState State;
+    public PlayerState PState;
 
     public PlayerMovement PlayerMoveScript;
 
@@ -28,7 +28,7 @@ public class PlayerStateScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        State = PlayerState.Idle;
+        PState = PlayerState.Idle;
 
         if (Keyboard.current.spaceKey.isPressed)
         {
@@ -49,11 +49,11 @@ public class PlayerStateScript : MonoBehaviour
         }
         SetState(s);
 
-        if(PlayerMoveScript.PlayableCharacters[0]){
+        if(PlayerMoveScript.Index ==1){
             FinnsControls();
             Debug.Log("Finns Controls");
         }
-        if(PlayerMoveScript.PlayableCharacters[1]){
+        if(PlayerMoveScript.Index ==0){
             BubbleGumsControls();
             Debug.Log("BubbleGum Controls");
         }
