@@ -11,11 +11,13 @@ public class PlayerStateScript : MonoBehaviour
     public int Health = 0;
     //Need a defult that update running setstate can refer to 
     PlayerState s = PlayerState.Idle;
+    CharacterState c = CharacterState.None;
     //Goal: Have state machine swap animations which reference not only finn but the other characters as well
     //Reference different inputs from a state machine , oncollision swaps characters.
 
     public Animator AnimationCurrent;
     public PlayerState PState;
+    public CharacterState CState;
 
     public PlayerMovement PlayerMoveScript;
 
@@ -29,6 +31,7 @@ public class PlayerStateScript : MonoBehaviour
     void Update()
     {
         PState = PlayerState.Idle;
+        CState = CharacterState.None;
 
         if (Keyboard.current.spaceKey.isPressed)
         {
@@ -48,6 +51,7 @@ public class PlayerStateScript : MonoBehaviour
              PState = PlayerState.Walking;
         }
         SetState(s);
+        SetState(c);
 
         if(PlayerMoveScript.Index ==1){
             FinnsControls();
@@ -81,27 +85,27 @@ public class PlayerStateScript : MonoBehaviour
         }
 
     }
-    /*
-    public void SetState(CharacterState s)
+    
+    public void SetState(CharacterState c)
     {
-        if (State == CharacterState.Finn)
+        if (CState == CharacterState.Finn)
         {
-            AnimationCurrent.Play("Idle");
+           // AnimationCurrent.Play("Idle");
         }
-        if (State == CharacterState.Jake)
+        if (CState == CharacterState.Jake)
         {
-            AnimationCurrent.Play("Walking");
+           // AnimationCurrent.Play("Walking");
         }
-        if (State == CharacterState.Jumping)
+        if (CState == CharacterState.Bubblegum)
         {
-            AnimationCurrent.Play("Jumping");
+           // AnimationCurrent.Play("Jumping");
         }
-        if (State == CharacterState.SwordSwipe)
+        if (CState == CharacterState.IceKing)
         {
-            AnimationCurrent.Play("SwordSwipe");
+           //AnimationCurrent.Play("SwordSwipe");
         }
     }
-    */
+    
 
     //Append a state for each different character?
     //Basic Player State
@@ -133,8 +137,12 @@ public class PlayerStateScript : MonoBehaviour
         Spd = 10;
         Health = 100;
 
-        //set variables spd = etc etc
-        //append a state
+        //Quick Press = Stab
+        //Hold down for slightly longer = swing 
+        //Hold down for even longer == great sword swing
+        //Different button => Charging with sword
+
+
     }
     public void JakesControls()
     {
@@ -142,6 +150,12 @@ public class PlayerStateScript : MonoBehaviour
         Def = 100;
         Spd = 7;
         Health = 250;
+
+        
+        //Quick Press = Stab
+        //Hold down for slightly longer = swing 
+        //Hold down for even longer == Big Fist Hit
+        //Different button => Stretch Charge
     }
     public void BubbleGumsControls()
     {
@@ -149,6 +163,11 @@ public class PlayerStateScript : MonoBehaviour
         Def = 1000;
         Spd = 10;
         Health = 550;
+
+        //Quick Press = Jelly Bean attack
+        //Hold down for slightly longer = Jelly Bean Beam
+        //Hold down for even longer == Jelly Bean BLAST
+        //Different button => Morrow Spawn
     }
     public void IceKingControls()
     {
