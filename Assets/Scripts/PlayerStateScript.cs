@@ -4,13 +4,12 @@ using UnityEngine.InputSystem;
 public class PlayerStateScript : MonoBehaviour
 {
     //Stats
-
     public int Atk = 0;
     public int Def = 0;
     public int Spd = 0;
     public int Health = 0;
     //Need a defult that update running setstate can refer to 
-    PlayerState s = PlayerState.Idle;
+    PlayerState s = PlayerState.None;
     CharacterState c = CharacterState.None;
     //Goal: Have state machine swap animations which reference not only finn but the other characters as well
     //Reference different inputs from a state machine , oncollision swaps characters.
@@ -30,73 +29,111 @@ public class PlayerStateScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        PState = PlayerState.Idle;
+        //Base States Null
+         PState = PlayerState.None;
         CState = CharacterState.None;
 
-        if (Keyboard.current.spaceKey.isPressed)
+//if (Character Selected){If keypress{animate your player character} Run specific control script, Establish character state}
+if(PlayerMoveScript.Index ==1){
+     PState = PlayerState.FinnIdle;
+    
+    //Switch Statement
+    if (Keyboard.current.spaceKey.isPressed)
         {
-            PState = PlayerState.Jumping;
-            Debug.Log("SpaceBar was pressed!");
+            PState = PlayerState.FinnJumping;
+            Debug.Log("Finn SpaceBar was pressed!");
         }
         if(Keyboard.current.wKey.isPressed){
-             PState = PlayerState.Walking;
+             PState = PlayerState.FinnWalking;
         }
         if(Keyboard.current.sKey.isPressed){
-             PState = PlayerState.Walking;
+             PState = PlayerState.FinnWalking;
         }
         if(Keyboard.current.aKey.isPressed){
-             PState = PlayerState.Walking;
+             PState = PlayerState.FinnWalking;
         }
         if(Keyboard.current.dKey.isPressed){
-             PState = PlayerState.Walking;
+             PState = PlayerState.FinnWalking;
         }
+        FinnsControls();
+        Debug.Log("Finns Controls");
+        CState = CharacterState.Finn;
+}
+if(PlayerMoveScript.Index ==0){
+     PState = PlayerState.BubbleGumIdle;
+    //Switch Statement
+    if (Keyboard.current.spaceKey.isPressed)
+        {
+            PState = PlayerState.BubbleGumJumping;
+            Debug.Log("Bubblegum SpaceBar was pressed!");
+        }
+        if(Keyboard.current.wKey.isPressed){
+             PState = PlayerState.BubbleGumWalking;
+        }
+        if(Keyboard.current.sKey.isPressed){
+             PState = PlayerState.BubbleGumWalking;
+        }
+        if(Keyboard.current.aKey.isPressed){
+             PState = PlayerState.BubbleGumWalking;
+        }
+        if(Keyboard.current.dKey.isPressed){
+             PState = PlayerState.BubbleGumWalking;
+        }
+         BubbleGumsControls();
+         Debug.Log("BubbleGum Controls");
+          CState = CharacterState.BubbleGum;
+}
+
         SetState(s);
         SetState(c);
-
-        if(PlayerMoveScript.Index ==1){
-            FinnsControls();
-            Debug.Log("Finns Controls");
-        }
-        if(PlayerMoveScript.Index ==0){
-            BubbleGumsControls();
-            Debug.Log("BubbleGum Controls");
-        }
         
     }
     //Referencing Mishas Code
     public void SetState(PlayerState s)
     {
         Debug.Log("SetState is running");
-        if(PState == PlayerState.Idle)
+        if(PState == PlayerState.FinnIdle)
         {
-            AnimationCurrent.Play("Idle");
+            AnimationCurrent.Play("FinnIdle");
+            AnimationCurrent.SetBool("isRunning", false);
+             AnimationCurrent.SetBool("isJumping", false);
         }
-        if (PState == PlayerState.Walking)
+        if (PState == PlayerState.FinnWalking)
         {
-            AnimationCurrent.Play("Walking");
+            AnimationCurrent.Play("FinnWalking");
+             AnimationCurrent.SetBool("isRunning", true);
         }
-        if (PState == PlayerState.Jumping)
+        if (PState == PlayerState.FinnJumping)
         {
-            AnimationCurrent.Play("Jumping");
+            AnimationCurrent.Play("FinnJumping");
+             AnimationCurrent.SetBool("isJumping", true);
         }
-        if (PState == PlayerState.SwordSwipe)
+         if(PState == PlayerState.BubbleGumIdle)
         {
-            AnimationCurrent.Play("SwordSwipe");
+            AnimationCurrent.Play("BubbleGumIdle");
         }
-
+        if (PState == PlayerState.BubbleGumWalking)
+        {
+            AnimationCurrent.Play("BubbleGumWalking");
+        }
+        if (PState == PlayerState.BubbleGumJumping)
+        {
+            AnimationCurrent.Play("BubbleGumJumping");
+        }
     }
     
     public void SetState(CharacterState c)
     {
         if (CState == CharacterState.Finn)
         {
+           // if(you press left mouse does xyz)
            // AnimationCurrent.Play("Idle");
         }
         if (CState == CharacterState.Jake)
         {
            // AnimationCurrent.Play("Walking");
         }
-        if (CState == CharacterState.Bubblegum)
+        if (CState == CharacterState.BubbleGum)
         {
            // AnimationCurrent.Play("Jumping");
         }
@@ -112,11 +149,22 @@ public class PlayerStateScript : MonoBehaviour
     public enum PlayerState
     {
         None = 0,
-        Idle = 1,
-        Walking = 2,
-        Jumping = 3,
-        //Stunned = 4,
-       SwordSwipe = 4,
+        FinnIdle = 1,
+        JakeIdle = 2,
+        BubbleGumIdle = 3,
+        IceKingIdle = 4,
+        FinnWalking = 5,
+        JakeWalking = 6,
+        BubbleGumWalking = 7,
+        IceKingWalking = 8,
+        FinnJumping = 9,
+        JakeJumping = 10,
+        BubbleGumJumping = 11,
+        IceKingJumping = 12,
+        FinnStunned = 13,
+        JakeStunned = 14,
+        BubbleGumStunned = 15,
+        IceKingStunned = 16,
 
     }
     //Specialized PlayerState
@@ -125,7 +173,7 @@ public class PlayerStateScript : MonoBehaviour
         None = 0,
         Finn = 1,
         Jake = 2,
-        Bubblegum = 3,
+        BubbleGum = 3,
         IceKing = 4,
 
     }

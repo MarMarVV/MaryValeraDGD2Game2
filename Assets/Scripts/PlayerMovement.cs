@@ -8,6 +8,7 @@ public class PlayerMovement : MonoBehaviour
     public GameObject Player;
     public List<GameObject> PlayableCharacters = new List<GameObject>();
     public Camera PlayerPOV;
+    public Camera CharactersEyes;
     public GameObject PlayerObject;
     
     public int Index = 0;
@@ -52,7 +53,7 @@ public class PlayerMovement : MonoBehaviour
        Vector2 TrackingMouse=  Mouse.current.position.ReadValue();
 
        float MouseX = Mathf.Clamp(TrackingMouse.y,20f,30f);
-       float MouseY = Mathf.Clamp(TrackingMouse.x,35f,125f);
+       float MouseY = Mathf.Clamp(TrackingMouse.x,0f,360f);
 
        transform.rotation = Quaternion.Euler(MouseX,MouseY,transform.rotation.z);
        Cursor.visible= false;
@@ -60,6 +61,9 @@ public class PlayerMovement : MonoBehaviour
     //PlayerObject + Camera Position Respective to PlayableCharacter
     PlayerObject.transform.position = new Vector3(Player.transform.position.x -15f,Player.transform.position.y +12.28f, Player.transform.position.z);
     Player.transform.rotation = Quaternion.Euler(0,MouseY,0);
+
+  //  PlayerPOV.transform. = CharactersEyes
+//With mouse movement, rotate the player, but also move the position of the camera object so it's always behind the character
 
       //  Player.BoxCollider = PlayableCharacters[Index].BoxCollider;
     }
