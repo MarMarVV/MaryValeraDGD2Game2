@@ -8,6 +8,8 @@ public class PlayerStateScript : MonoBehaviour
     public int Def = 0;
     public int Spd = 0;
     public int Health = 0;
+
+    public int FinnIsTrue = 1;
     //Need a defult that update running setstate can refer to 
     PlayerState s = PlayerState.None;
     CharacterState c = CharacterState.None;
@@ -33,7 +35,6 @@ public class PlayerStateScript : MonoBehaviour
         //Base States Null
          PState = PlayerState.None;
         CState = CharacterState.None;
-
 //if (Character Selected){If keypress{animate your player character} Run specific control script, Establish character state}
 if(PlayerMoveScript.Index ==1){
      PState = PlayerState.FinnIdle;
@@ -56,6 +57,12 @@ if(PlayerMoveScript.Index ==1){
         if(Keyboard.current.dKey.isPressed){
              PState = PlayerState.FinnWalking;
         }
+            if(Mouse.current.leftButton.isPressed){
+                PState = PlayerState.FinnAttack1;
+            }
+          //  if(Mouse.current.rightButton.isPressed){
+          //      AnimationCurrent.Play("FinnAttack2");
+          //  }
         FinnsControls();
         Debug.Log("Finns Controls");
         CState = CharacterState.Finn;
@@ -98,32 +105,56 @@ if(PlayerMoveScript.Index ==0){
             AnimationCurrent.Play("FinnIdle");
             AnimationCurrent.SetBool("FisRunning", false);
              AnimationCurrent.SetBool("FisJumping", false);
+              AnimationCurrent.SetBool("FisAttack1", false);
+              AnimationCurrent.SetBool("FisAttack2", false);
         }
         if (PState == PlayerState.FinnWalking)
         {
             AnimationCurrent.Play("FinnWalking");
              AnimationCurrent.SetBool("FisRunning", true);
+             AnimationCurrent.SetBool("FisJumping", false);
+              AnimationCurrent.SetBool("FisAttack1", false);
+              AnimationCurrent.SetBool("FisAttack2", false);
         }
         if (PState == PlayerState.FinnJumping)
         {
             AnimationCurrent.Play("FinnJumping");
+               AnimationCurrent.SetBool("FisRunning", false);
              AnimationCurrent.SetBool("FisJumping", true);
+              AnimationCurrent.SetBool("FisAttack1", false);
+              AnimationCurrent.SetBool("FisAttack2", false);
+        }
+        if (PState == PlayerState.FinnAttack1)
+        {
+            AnimationCurrent.Play("FinnAttack1");
+             AnimationCurrent.SetBool("FisRunning", false);
+             AnimationCurrent.SetBool("FisJumping", false);
+             AnimationCurrent.SetBool("FisAttack1", true);
+             AnimationCurrent.SetBool("FisAttack2", false);
         }
          if(PState == PlayerState.BubbleGumIdle)
         {
             AnimationCurrent.Play("BubbleGumIdle");
             AnimationCurrent.SetBool("BisRunning", false);
-            AnimationCurrent.SetBool("BisJumping", false);
+             AnimationCurrent.SetBool("BisJumping", false);
+              AnimationCurrent.SetBool("BisAttack1", false);
+              AnimationCurrent.SetBool("BisAttack2", false);
         }
         if (PState == PlayerState.BubbleGumWalking)
         {
             AnimationCurrent.Play("BubbleGumWalking");
-              AnimationCurrent.SetBool("BisRunning", true);
+            AnimationCurrent.SetBool("BisRunning", true);
+             AnimationCurrent.SetBool("BisJumping", false);
+              AnimationCurrent.SetBool("BisAttack1", false);
+              AnimationCurrent.SetBool("BisAttack2", false);
         }
         if (PState == PlayerState.BubbleGumJumping)
         {
             AnimationCurrent.Play("BubbleGumJumping");
+            AnimationCurrent.SetBool("BisRunning", false);
              AnimationCurrent.SetBool("BisJumping", true);
+              AnimationCurrent.SetBool("BisAttack1", false);
+              AnimationCurrent.SetBool("BisAttack2", false);
         }
     }
     
@@ -131,7 +162,7 @@ if(PlayerMoveScript.Index ==0){
     {
         if (CState == CharacterState.Finn)
         {
-          PlayerMoveScript.FinnIsTrue = 1;
+          FinnIsTrue = 1;
         }
         if (CState == CharacterState.Jake)
         {
@@ -169,6 +200,8 @@ if(PlayerMoveScript.Index ==0){
         JakeStunned = 14,
         BubbleGumStunned = 15,
         IceKingStunned = 16,
+
+        FinnAttack1 = 17
 
     }
     //Specialized PlayerState

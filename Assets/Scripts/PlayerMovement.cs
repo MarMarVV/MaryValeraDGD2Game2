@@ -15,8 +15,6 @@ public class PlayerMovement : MonoBehaviour
 
     public int FinnIsTrue = 0;
     public int BubbleisTrue = 0;
-
-    public PlayerStateScript PlayerStateScript;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -52,21 +50,6 @@ public class PlayerMovement : MonoBehaviour
         if (Keyboard.current.dKey.isPressed)
         {
             Player.transform.position = new Vector3(Player.transform.position.x, Player.transform.position.y, Player.transform.position.z - 0.1f);
-        }
-
-        //Fight Animations
-        if(FinnIsTrue == 1){
-            if(Mouse.current.leftButton.isPressed){
-                Debug.Log("Finnisattacking");
-                PlayerStateScript.AnimationCurrent.Play("FinnAttack1");
-                PlayerStateScript.AnimationCurrent.SetBool("FisAttack1", true);
-                 PlayerStateScript.AnimationCurrent.SetBool("FisRunning", false);
-             PlayerStateScript.AnimationCurrent.SetBool("FisJumping", false);
-            }
-            if(Mouse.current.rightButton.isPressed){
-                PlayerStateScript.AnimationCurrent.Play("FinnAttack2");
-            }
-
         }
 
     //Mouse
