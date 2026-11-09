@@ -60,9 +60,9 @@ if(PlayerMoveScript.Index ==1){
             if(Mouse.current.leftButton.isPressed){
                 PState = PlayerState.FinnAttack1;
             }
-          //  if(Mouse.current.rightButton.isPressed){
-          //      AnimationCurrent.Play("FinnAttack2");
-          //  }
+            if(Mouse.current.rightButton.isPressed){
+                PState = PlayerState.FinnAttack2;
+            }
         FinnsControls();
         Debug.Log("Finns Controls");
         CState = CharacterState.Finn;
@@ -87,6 +87,12 @@ if(PlayerMoveScript.Index ==0){
         if(Keyboard.current.dKey.isPressed){
              PState = PlayerState.BubbleGumWalking;
         }
+         if(Mouse.current.leftButton.isPressed){
+                PState = PlayerState.BubbleGumAttack1;
+            }
+            if(Mouse.current.rightButton.isPressed){
+                PState = PlayerState.BubbleGumAttack2;
+            }
          BubbleGumsControls();
          Debug.Log("BubbleGum Controls");
           CState = CharacterState.BubbleGum;
@@ -132,6 +138,14 @@ if(PlayerMoveScript.Index ==0){
              AnimationCurrent.SetBool("FisAttack1", true);
              AnimationCurrent.SetBool("FisAttack2", false);
         }
+        if (PState == PlayerState.FinnAttack2)
+        {
+            AnimationCurrent.Play("FinnAttack1");
+             AnimationCurrent.SetBool("FisRunning", false);
+             AnimationCurrent.SetBool("FisJumping", false);
+             AnimationCurrent.SetBool("FisAttack1", false);
+             AnimationCurrent.SetBool("FisAttack2", true);
+        }
          if(PState == PlayerState.BubbleGumIdle)
         {
             AnimationCurrent.Play("BubbleGumIdle");
@@ -156,10 +170,27 @@ if(PlayerMoveScript.Index ==0){
               AnimationCurrent.SetBool("BisAttack1", false);
               AnimationCurrent.SetBool("BisAttack2", false);
         }
+         if (PState == PlayerState.BubbleGumAttack1)
+        {
+            AnimationCurrent.Play("BubbleGumAttack1");
+             AnimationCurrent.SetBool("BisRunning", false);
+             AnimationCurrent.SetBool("BisJumping", false);
+             AnimationCurrent.SetBool("BisAttack1", true);
+             AnimationCurrent.SetBool("BisAttack2", false);
+        }
+        if (PState == PlayerState.BubbleGumAttack2)
+        {
+            AnimationCurrent.Play("BubbleGumAttack2");
+             AnimationCurrent.SetBool("BisRunning", false);
+             AnimationCurrent.SetBool("BisJumping", false);
+             AnimationCurrent.SetBool("BisAttack1", false);
+             AnimationCurrent.SetBool("BisAttack2", true);
+        }
     }
     
     public void SetState(CharacterState c)
     {
+        //samething but for AI state?
         if (CState == CharacterState.Finn)
         {
           FinnIsTrue = 1;
@@ -201,7 +232,12 @@ if(PlayerMoveScript.Index ==0){
         BubbleGumStunned = 15,
         IceKingStunned = 16,
 
-        FinnAttack1 = 17
+        FinnAttack1 = 17,
+        FinnAttack2 = 18,
+
+        BubbleGumAttack1 = 19,
+        BubbleGumAttack2 = 20,
+
 
     }
     //Specialized PlayerState
