@@ -238,7 +238,7 @@ MonoBehaviour:
   Index: 0
   FinnIsTrue: 0
   BubbleisTrue: 0
-  PlayerStateScript: {fileID: 299668468}
+  PlayerStateScript: {fileID: 484395113}
 --- !u!65 &299668464
 BoxCollider:
   m_ObjectHideFlags: 0

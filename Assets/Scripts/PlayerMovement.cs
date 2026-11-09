@@ -60,6 +60,8 @@ public class PlayerMovement : MonoBehaviour
                 Debug.Log("Finnisattacking");
                 PlayerStateScript.AnimationCurrent.Play("FinnAttack1");
                 PlayerStateScript.AnimationCurrent.SetBool("FisAttack1", true);
+                 PlayerStateScript.AnimationCurrent.SetBool("FisRunning", false);
+             PlayerStateScript.AnimationCurrent.SetBool("FisJumping", false);
             }
             if(Mouse.current.rightButton.isPressed){
                 PlayerStateScript.AnimationCurrent.Play("FinnAttack2");
