@@ -12,9 +12,6 @@ public class PlayerMovement : MonoBehaviour
     public GameObject PlayerObject;
     
     public int Index = 0;
-
-    public int FinnIsTrue = 0;
-    public int BubbleisTrue = 0;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

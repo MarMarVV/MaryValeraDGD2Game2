@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.AI;
 //This script is meant to control finns movement and animation states and in game abilities. It likely will reference a Input Swap script which swtiches input states.
 public class PlayerStateScript : MonoBehaviour
 {
@@ -9,7 +10,13 @@ public class PlayerStateScript : MonoBehaviour
     public int Spd = 0;
     public int Health = 0;
 
-    public int FinnIsTrue = 1;
+    public float NPCAnimationTimer = 0.0f;
+
+    public GameObject TargetObject;
+
+    public NavMeshAgent FinnAI;
+    public NavMeshAgent BubblegumAI;
+
     //Need a defult that update running setstate can refer to 
     PlayerState s = PlayerState.None;
     CharacterState c = CharacterState.None;
@@ -32,6 +39,8 @@ public class PlayerStateScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        NPCAnimationTimer += Time.deltaTime;
+        Debug.Log(NPCAnimationTimer);
         //Base States Null
          PState = PlayerState.None;
         CState = CharacterState.None;
@@ -190,10 +199,39 @@ if(PlayerMoveScript.Index ==0){
     
     public void SetState(CharacterState c)
     {
-        //samething but for AI state?
+        //NPC Behavior
         if (CState == CharacterState.Finn)
-        {
-          FinnIsTrue = 1;
+        { 
+            BubblegumAI.isStopped = false;
+            FinnAI.isStopped = true;
+            BubblegumAI.SetDestination(TargetObject.transform.position);
+            //If Target object is xyz far away
+            if(NPCAnimationTimer < 20.0f ){
+                AnimationCurrent.Play("BubbleGumWalking");
+                AnimationCurrent.SetBool("BisRunning", true);
+                AnimationCurrent.SetBool("BisJumping", false);
+                AnimationCurrent.SetBool("BisAttack1", false);
+                AnimationCurrent.SetBool("BisAttack2", false);
+            }
+
+            if(NPCAnimationTimer > 20.0f && NPCAnimationTimer < 30.0f){
+             //when distance is closed play xyz for xyz time
+                AnimationCurrent.Play("BubbleGumAttack1");
+                AnimationCurrent.SetBool("BisRunning", false);
+                AnimationCurrent.SetBool("BisJumping", false);
+                AnimationCurrent.SetBool("BisAttack1", true);
+                AnimationCurrent.SetBool("BisAttack2", false);
+            }
+            if(NPCAnimationTimer > 30.0f && NPCAnimationTimer < 40.0f){
+             //Then play xyz animation 
+                AnimationCurrent.Play("BubbleGumAttack2");
+                AnimationCurrent.SetBool("BisRunning", false);
+                AnimationCurrent.SetBool("BisJumping", false);
+                AnimationCurrent.SetBool("BisAttack1", false);
+                AnimationCurrent.SetBool("BisAttack2", true);
+            }
+
+
         }
         if (CState == CharacterState.Jake)
         {
@@ -201,7 +239,34 @@ if(PlayerMoveScript.Index ==0){
         }
         if (CState == CharacterState.BubbleGum)
         {
-           // AnimationCurrent.Play("Jumping");
+            BubblegumAI.isStopped = true;
+            FinnAI.isStopped = false;
+            FinnAI.SetDestination(TargetObject.transform.position);
+            //If Target object is xyz far away
+            if(NPCAnimationTimer < 20.0f ){
+                AnimationCurrent.Play("FinnWalking");
+                AnimationCurrent.SetBool("FisRunning", true);
+                AnimationCurrent.SetBool("FisJumping", false);
+                AnimationCurrent.SetBool("FisAttack1", false);
+                AnimationCurrent.SetBool("FisAttack2", false);
+            }
+
+            if(NPCAnimationTimer > 20.0f && NPCAnimationTimer < 30.0f){
+             //when distance is closed play xyz for xyz time
+                AnimationCurrent.Play("FinnAttack1");
+                AnimationCurrent.SetBool("FisRunning", false);
+                AnimationCurrent.SetBool("FisJumping", false);
+                AnimationCurrent.SetBool("FisAttack1", true);
+                AnimationCurrent.SetBool("FisAttack2", false);
+            }
+            if(NPCAnimationTimer > 30.0f && NPCAnimationTimer < 40.0f){
+             //Then play xyz animation 
+                AnimationCurrent.Play("FinnAttack2");
+                AnimationCurrent.SetBool("FisRunning", false);
+                AnimationCurrent.SetBool("FisJumping", false);
+                AnimationCurrent.SetBool("FisAttack1", false);
+                AnimationCurrent.SetBool("FisAttack2", true);
+            }
         }
         if (CState == CharacterState.IceKing)
         {
