@@ -19,6 +19,7 @@ public class PlayerStateScript : MonoBehaviour
     public CharacterState CState;
 
     public PlayerMovement PlayerMoveScript;
+    public NPCAiScript NPCAiScript;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -95,34 +96,34 @@ if(PlayerMoveScript.Index ==0){
         if(PState == PlayerState.FinnIdle)
         {
             AnimationCurrent.Play("FinnIdle");
-            AnimationCurrent.SetBool("isRunning", false);
-             AnimationCurrent.SetBool("isJumping", false);
+            AnimationCurrent.SetBool("FisRunning", false);
+             AnimationCurrent.SetBool("FisJumping", false);
         }
         if (PState == PlayerState.FinnWalking)
         {
             AnimationCurrent.Play("FinnWalking");
-             AnimationCurrent.SetBool("isRunning", true);
+             AnimationCurrent.SetBool("FisRunning", true);
         }
         if (PState == PlayerState.FinnJumping)
         {
             AnimationCurrent.Play("FinnJumping");
-             AnimationCurrent.SetBool("isJumping", true);
+             AnimationCurrent.SetBool("FisJumping", true);
         }
          if(PState == PlayerState.BubbleGumIdle)
         {
             AnimationCurrent.Play("BubbleGumIdle");
-            AnimationCurrent.SetBool("isRunning", false);
-            AnimationCurrent.SetBool("isJumping", false);
+            AnimationCurrent.SetBool("BisRunning", false);
+            AnimationCurrent.SetBool("BisJumping", false);
         }
         if (PState == PlayerState.BubbleGumWalking)
         {
             AnimationCurrent.Play("BubbleGumWalking");
-              AnimationCurrent.SetBool("isRunning", true);
+              AnimationCurrent.SetBool("BisRunning", true);
         }
         if (PState == PlayerState.BubbleGumJumping)
         {
             AnimationCurrent.Play("BubbleGumJumping");
-             AnimationCurrent.SetBool("isJumping", true);
+             AnimationCurrent.SetBool("BisJumping", true);
         }
     }
     

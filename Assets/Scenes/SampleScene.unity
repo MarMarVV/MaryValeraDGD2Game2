@@ -350,6 +350,7 @@ MonoBehaviour:
   PState: 0
   CState: 0
   PlayerMoveScript: {fileID: 299668463}
+  NPCAiScript: {fileID: 0}
 --- !u!95 &299668469
 Animator:
   serializedVersion: 7
@@ -653,8 +654,8 @@ Transform:
   m_GameObject: {fileID: 346287018}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.78148, y: 0.58, z: 22.96}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 10.78148, y: 3.2, z: 22.96}
+  m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -889,6 +890,7 @@ MonoBehaviour:
   PState: 0
   CState: 0
   PlayerMoveScript: {fileID: 299668463}
+  NPCAiScript: {fileID: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1114,8 +1116,8 @@ Transform:
   m_GameObject: {fileID: 1200608411}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 34.9, y: 0.58, z: -5.48}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 34.9, y: 5.25, z: -5.48}
+  m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1321,7 +1323,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 290000c23e6ac9145b89ef02e1358b03, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.19
+      value: 1.28
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 290000c23e6ac9145b89ef02e1358b03, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1363,6 +1365,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bubblegum
       objectReference: {fileID: 0}
+    - target: {fileID: 8632055958874330854, guid: 290000c23e6ac9145b89ef02e1358b03, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 10.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 8632055958874330854, guid: 290000c23e6ac9145b89ef02e1358b03, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1399,6 +1409,7 @@ MonoBehaviour:
   PState: 0
   CState: 0
   PlayerMoveScript: {fileID: 299668463}
+  NPCAiScript: {fileID: 0}
 --- !u!95 &1738150343
 Animator:
   serializedVersion: 7
