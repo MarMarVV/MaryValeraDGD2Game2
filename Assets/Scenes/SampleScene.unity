@@ -230,11 +230,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   Finn: {fileID: 484395110}
   Bubblegum: {fileID: 1738150341}
-  Player: {fileID: 484395110}
+  Player: {fileID: 1738150341}
   PlayableCharacters: []
   PlayerPOV: {fileID: 330585545}
   CharactersEyes: {fileID: 0}
   PlayerObject: {fileID: 299668462}
+  Spd: 5
   Index: 0
 --- !u!65 &299668464
 BoxCollider:
@@ -350,11 +351,10 @@ MonoBehaviour:
   TargetObject: {fileID: 1200608411}
   FinnAI: {fileID: 484395117}
   BubblegumAI: {fileID: 1738150346}
-  AnimationCurrent: {fileID: 0}
+  AnimationCurrent: {fileID: 5866666021909216657, guid: 290000c23e6ac9145b89ef02e1358b03, type: 3}
   PState: 0
   CState: 0
   PlayerMoveScript: {fileID: 299668463}
-  NPCAiScript: {fileID: 0}
 --- !u!95 &299668469
 Animator:
   serializedVersion: 7
@@ -546,7 +546,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 3.5
+  m_Speed: 7
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -929,7 +929,6 @@ MonoBehaviour:
   PState: 0
   CState: 0
   PlayerMoveScript: {fileID: 299668463}
-  NPCAiScript: {fileID: 0}
 --- !u!54 &484395115
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -967,7 +966,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 3.5
+  m_Speed: 7
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -1060,7 +1059,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 3.5
+  m_Speed: 7
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -1499,11 +1498,10 @@ MonoBehaviour:
   TargetObject: {fileID: 1200608411}
   FinnAI: {fileID: 484395117}
   BubblegumAI: {fileID: 1738150346}
-  AnimationCurrent: {fileID: 0}
+  AnimationCurrent: {fileID: 5866666021909216657, guid: 290000c23e6ac9145b89ef02e1358b03, type: 3}
   PState: 0
   CState: 0
   PlayerMoveScript: {fileID: 299668463}
-  NPCAiScript: {fileID: 0}
 --- !u!95 &1738150343
 Animator:
   serializedVersion: 7
@@ -1568,7 +1566,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 3.5
+  m_Speed: 7
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120

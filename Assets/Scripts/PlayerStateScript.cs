@@ -28,7 +28,6 @@ public class PlayerStateScript : MonoBehaviour
     public CharacterState CState;
 
     public PlayerMovement PlayerMoveScript;
-    public NPCAiScript NPCAiScript;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

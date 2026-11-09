@@ -11,6 +11,7 @@ public class PlayerMovement : MonoBehaviour
     public Camera CharactersEyes;
     public GameObject PlayerObject;
     
+    public float Spd = 2.0f;
     public int Index = 0;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -34,19 +35,19 @@ public class PlayerMovement : MonoBehaviour
         //Player Movement
         if (Keyboard.current.wKey.isPressed)
         {
-            Player.transform.position = new Vector3(Player.transform.position.x + 0.1f, Player.transform.position.y, Player.transform.position.z);
+            Player.transform.position = new Vector3(Player.transform.position.x + 0.1f*Spd, Player.transform.position.y, Player.transform.position.z);
         }
         if (Keyboard.current.sKey.isPressed)
         {
-            Player.transform.position = new Vector3(Player.transform.position.x - 0.1f, Player.transform.position.y, Player.transform.position.z);
+            Player.transform.position = new Vector3(Player.transform.position.x - 0.1f*Spd, Player.transform.position.y, Player.transform.position.z);
         }
         if (Keyboard.current.aKey.isPressed)
         {
-            Player.transform.position = new Vector3(Player.transform.position.x, Player.transform.position.y, Player.transform.position.z + 0.1f);
+            Player.transform.position = new Vector3(Player.transform.position.x, Player.transform.position.y, Player.transform.position.z + 0.1f*Spd);
         }
         if (Keyboard.current.dKey.isPressed)
         {
-            Player.transform.position = new Vector3(Player.transform.position.x, Player.transform.position.y, Player.transform.position.z - 0.1f);
+            Player.transform.position = new Vector3(Player.transform.position.x, Player.transform.position.y, Player.transform.position.z - 0.1f*Spd);
         }
 
     //Mouse
