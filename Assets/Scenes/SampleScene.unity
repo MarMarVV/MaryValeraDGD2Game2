@@ -236,6 +236,9 @@ MonoBehaviour:
   CharactersEyes: {fileID: 0}
   PlayerObject: {fileID: 299668462}
   Index: 0
+  FinnIsTrue: 0
+  BubbleisTrue: 0
+  PlayerStateScript: {fileID: 299668468}
 --- !u!65 &299668464
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -524,6 +527,7 @@ GameObject:
   - component: {fileID: 346287021}
   - component: {fileID: 346287020}
   - component: {fileID: 346287019}
+  - component: {fileID: 346287025}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -660,6 +664,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!54 &346287025
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 346287018}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -856,9 +887,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 83d38ac748dbd274cbd0a975ce0075a6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 484395113}
-    - targetCorrespondingSourceObject: {fileID: -8391222552659086748, guid: 83d38ac748dbd274cbd0a975ce0075a6, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 83d38ac748dbd274cbd0a975ce0075a6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 980911747}
+      addedObject: {fileID: 484395115}
   m_SourcePrefab: {fileID: 100100000, guid: 83d38ac748dbd274cbd0a975ce0075a6, type: 3}
 --- !u!1 &484395110 stripped
 GameObject:
@@ -891,6 +922,33 @@ MonoBehaviour:
   CState: 0
   PlayerMoveScript: {fileID: 299668463}
   NPCAiScript: {fileID: 0}
+--- !u!54 &484395115
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 484395110}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -940,38 +998,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &980911744 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: -8391222552659086748, guid: 83d38ac748dbd274cbd0a975ce0075a6, type: 3}
-  m_PrefabInstance: {fileID: 484395109}
-  m_PrefabAsset: {fileID: 0}
---- !u!54 &980911747
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 980911744}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!1 &1200608411
 GameObject:
   m_ObjectHideFlags: 0
@@ -986,6 +1012,7 @@ GameObject:
   - component: {fileID: 1200608414}
   - component: {fileID: 1200608413}
   - component: {fileID: 1200608412}
+  - component: {fileID: 1200608418}
   m_Layer: 0
   m_Name: Enemy (1)
   m_TagString: Untagged
@@ -1122,6 +1149,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!54 &1200608418
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1200608411}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &1282580254
 GameObject:
   m_ObjectHideFlags: 0
@@ -1383,6 +1437,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 290000c23e6ac9145b89ef02e1358b03, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1738150342}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 290000c23e6ac9145b89ef02e1358b03, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1738150345}
   m_SourcePrefab: {fileID: 100100000, guid: 290000c23e6ac9145b89ef02e1358b03, type: 3}
 --- !u!1 &1738150341 stripped
 GameObject:
@@ -1437,6 +1494,33 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 290000c23e6ac9145b89ef02e1358b03, type: 3}
   m_PrefabInstance: {fileID: 1738150340}
   m_PrefabAsset: {fileID: 0}
+--- !u!54 &1738150345
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1738150341}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &1804259183
 GameObject:
   m_ObjectHideFlags: 0
@@ -1686,7 +1770,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0

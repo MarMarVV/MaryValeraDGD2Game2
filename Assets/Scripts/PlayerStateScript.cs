@@ -131,8 +131,7 @@ if(PlayerMoveScript.Index ==0){
     {
         if (CState == CharacterState.Finn)
         {
-           // if(you press left mouse does xyz)
-           // AnimationCurrent.Play("Idle");
+          PlayerMoveScript.FinnIsTrue = 1;
         }
         if (CState == CharacterState.Jake)
         {
