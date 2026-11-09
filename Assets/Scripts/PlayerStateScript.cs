@@ -111,14 +111,18 @@ if(PlayerMoveScript.Index ==0){
          if(PState == PlayerState.BubbleGumIdle)
         {
             AnimationCurrent.Play("BubbleGumIdle");
+            AnimationCurrent.SetBool("isRunning", false);
+            AnimationCurrent.SetBool("isJumping", false);
         }
         if (PState == PlayerState.BubbleGumWalking)
         {
             AnimationCurrent.Play("BubbleGumWalking");
+              AnimationCurrent.SetBool("isRunning", true);
         }
         if (PState == PlayerState.BubbleGumJumping)
         {
             AnimationCurrent.Play("BubbleGumJumping");
+             AnimationCurrent.SetBool("isJumping", true);
         }
     }
     
