@@ -1,10 +1,12 @@
 using UnityEngine;
+using System.Collections;
 using UnityEngine.AI;
 
 public class EnemyAiScript : MonoBehaviour
 {
     public NavMeshAgent Enemy; 
     public Transform PlayableCharacter;
+    public Camera FrogEyes;
 
     public RaycastHit RayHit;
 
@@ -18,7 +20,9 @@ public class EnemyAiScript : MonoBehaviour
     void Update()
     { //Raycast(starting point, Direction,)
     //transform.TransformDirection(Vector3.forward)
-        if(Physics.Raycast(transform.position, transform.forward,out RayHit, 300)){
+    transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z);
+    Ray ray = FrogEyes.ScreenPointToRay(transform.position);
+        if(Physics.Raycast(ray,out RayHit, 300f)){
             Enemy.isStopped = false;
             Debug.Log("is moving");
              Enemy.SetDestination(PlayableCharacter.position);
