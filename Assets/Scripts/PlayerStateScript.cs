@@ -133,6 +133,7 @@ if(PlayerMoveScript.Index ==0){
         if (PState == PlayerState.FinnJumping)
         {
             AnimationCurrent.Play("FinnJumping");
+            AnimationCurrent.SetTrigger("FJumping");
                AnimationCurrent.SetBool("FisRunning", false);
              AnimationCurrent.SetBool("FisJumping", true);
               AnimationCurrent.SetBool("FisAttack1", false);
