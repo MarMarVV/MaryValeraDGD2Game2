@@ -212,7 +212,7 @@ if(PlayerMoveScript.Index ==0){
                 AnimationCurrent.SetBool("BisAttack1", false);
                 AnimationCurrent.SetBool("BisAttack2", false);
             }
-
+            //if raycast is under a certain amount of distance do this.
             if(NPCAnimationTimer > 20.0f && NPCAnimationTimer < 30.0f){
              //when distance is closed play xyz for xyz time
                 AnimationCurrent.Play("BubbleGumAttack1");
