@@ -22,7 +22,7 @@ public class EnemyAiScript : MonoBehaviour
     //transform.TransformDirection(Vector3.forward)
     transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z);
     Ray ray = FrogEyes.ScreenPointToRay(transform.position);
-        if(Physics.Raycast(ray,out RayHit, 300f)){
+        if(Physics.Raycast(ray,out RayHit, 100f)){
             Enemy.isStopped = false;
             Debug.Log("is moving");
              Enemy.SetDestination(PlayableCharacter.position);
