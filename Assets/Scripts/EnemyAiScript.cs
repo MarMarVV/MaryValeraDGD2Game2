@@ -5,9 +5,8 @@ using UnityEngine.AI;
 public class EnemyAiScript : MonoBehaviour
 {
     public NavMeshAgent Enemy; 
-    public Transform PlayableCharacter;
     public Camera FrogEyes;
-
+    public Transform PlayableCharacter;
     public RaycastHit RayHit;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -18,7 +17,11 @@ public class EnemyAiScript : MonoBehaviour
 
     // Update is called once per frame
     void Update()
-    { //Raycast(starting point, Direction,)
+    { 
+  //  GameObject PlayableCharacter = PCharacters();
+
+        //FindGameObjectWithTag("PlayableCharacter")
+        //Raycast(starting point, Direction,)
     //transform.TransformDirection(Vector3.forward)
     transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z);
     Ray ray = FrogEyes.ScreenPointToRay(transform.position);
@@ -30,6 +33,10 @@ public class EnemyAiScript : MonoBehaviour
             Debug.Log("is not moving");
             Enemy.isStopped = true;
         }
+    }
+
+    void PCharacters(){
+
     }
 
     void OnDrawGizmos(){
