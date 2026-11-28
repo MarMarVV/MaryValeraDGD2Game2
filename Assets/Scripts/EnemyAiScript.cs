@@ -4,12 +4,14 @@ using UnityEngine.AI;
 
 public class EnemyAiScript : MonoBehaviour
 {
+    public PlayerStateScript PlayerStateScript;
     public NavMeshAgent Enemy; 
     public Camera FrogEyes;
     public Transform PlayableCharacter;
     public RaycastHit RayHit;
 
     public int Dmg = 5;
+    public int Health = 15;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -38,7 +40,9 @@ public class EnemyAiScript : MonoBehaviour
     }
     void OnCollisionEnter(Collision collision){
         if(collision.gameObject.CompareTag("Player")){
+            PlayerStateScript.Health -=Dmg;
 
+            Debug.Log("The playable character health went down by " +Dmg + "and is" +PlayerStateScript.Health);
         }
     }
     void PCharacters(){

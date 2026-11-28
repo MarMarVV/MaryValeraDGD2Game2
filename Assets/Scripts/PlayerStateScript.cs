@@ -10,6 +10,9 @@ public class PlayerStateScript : MonoBehaviour
     public int Spd = 0;
     public int Health = 0;
 
+    public int FinnsHealth = 0;
+    public int BubblegumHealth = 0;
+
     public float NPCAnimationTimer = 0.0f;
 
     public GameObject TargetObject;
@@ -45,6 +48,7 @@ public class PlayerStateScript : MonoBehaviour
         CState = CharacterState.None;
 //if (Character Selected){If keypress{animate your player character} Run specific control script, Establish character state}
 if(PlayerMoveScript.Index ==1){
+     FinnsHealth = 100 - Health;
      PState = PlayerState.FinnIdle;
     
     //Switch Statement
@@ -72,10 +76,10 @@ if(PlayerMoveScript.Index ==1){
                 PState = PlayerState.FinnAttack2;
             }
         FinnsControls();
-        Debug.Log("Finns Controls");
         CState = CharacterState.Finn;
 }
 if(PlayerMoveScript.Index ==0){
+     BubblegumHealth = 100 - Health;
      PState = PlayerState.BubbleGumIdle;
     //Switch Statement
     if (Keyboard.current.spaceKey.isPressed)
@@ -321,7 +325,9 @@ if(PlayerMoveScript.Index ==0){
         Atk = 10;
         Def = 10;
         Spd = 10;
-        Health = 100;
+        Health = Health;
+
+        FinnsHealth = 100;
 
         //Quick Press = Stab
         //Hold down for slightly longer = swing 
@@ -335,7 +341,9 @@ if(PlayerMoveScript.Index ==0){
         Atk = 10;
         Def = 100;
         Spd = 7;
-        Health = 250;
+        Health = Health;
+
+        BubblegumHealth = 250;
 
         
         //Quick Press = Stab

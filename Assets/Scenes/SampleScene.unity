@@ -433,6 +433,8 @@ MonoBehaviour:
   Def: 0
   Spd: 0
   Health: 0
+  FinnsHealth: 0
+  BubblegumHealth: 0
   NPCAnimationTimer: 5
   TargetObject: {fileID: 348331688}
   FinnAI: {fileID: 484395117}
@@ -894,9 +896,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdcf904634f02a543be571669e30118c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAiScript
+  PlayerStateScript: {fileID: 0}
   Enemy: {fileID: 343782933}
   FrogEyes: {fileID: 318310393}
   PlayableCharacter: {fileID: 484395112}
+  Dmg: 5
+  Health: 15
 --- !u!65 &343782936
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1047,9 +1052,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdcf904634f02a543be571669e30118c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAiScript
+  PlayerStateScript: {fileID: 0}
   Enemy: {fileID: 348331689}
   FrogEyes: {fileID: 1984678145}
   PlayableCharacter: {fileID: 1738150344}
+  Dmg: 5
+  Health: 15
 --- !u!65 &348331692
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1200,9 +1208,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdcf904634f02a543be571669e30118c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAiScript
+  PlayerStateScript: {fileID: 0}
   Enemy: {fileID: 355026168}
   FrogEyes: {fileID: 600684798}
   PlayableCharacter: {fileID: 1738150344}
+  Dmg: 5
+  Health: 15
 --- !u!65 &355026171
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1504,6 +1515,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 83d38ac748dbd274cbd0a975ce0075a6, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 1082271958561512970, guid: 83d38ac748dbd274cbd0a975ce0075a6, type: 3}
       propertyPath: m_Layer
       value: 6
@@ -1601,6 +1616,8 @@ MonoBehaviour:
   Def: 0
   Spd: 0
   Health: 0
+  FinnsHealth: 0
+  BubblegumHealth: 0
   NPCAnimationTimer: 5
   TargetObject: {fileID: 348331688}
   FinnAI: {fileID: 484395117}
@@ -2585,6 +2602,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 290000c23e6ac9145b89ef02e1358b03, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 1082271958561512970, guid: 290000c23e6ac9145b89ef02e1358b03, type: 3}
       propertyPath: m_Layer
       value: 6
@@ -2678,6 +2699,8 @@ MonoBehaviour:
   Def: 0
   Spd: 0
   Health: 0
+  FinnsHealth: 0
+  BubblegumHealth: 0
   NPCAnimationTimer: 5
   TargetObject: {fileID: 348331688}
   FinnAI: {fileID: 484395117}
@@ -3424,9 +3447,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdcf904634f02a543be571669e30118c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAiScript
+  PlayerStateScript: {fileID: 0}
   Enemy: {fileID: 2133764293}
   FrogEyes: {fileID: 962081193}
   PlayableCharacter: {fileID: 484395112}
+  Dmg: 5
+  Health: 15
 --- !u!65 &2133764295
 BoxCollider:
   m_ObjectHideFlags: 0
