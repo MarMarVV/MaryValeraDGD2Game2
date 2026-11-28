@@ -9,6 +9,8 @@ public class EnemyAiScript : MonoBehaviour
     public Transform PlayableCharacter;
     public RaycastHit RayHit;
 
+    public int Dmg = 5;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -34,7 +36,11 @@ public class EnemyAiScript : MonoBehaviour
             Enemy.isStopped = true;
         }
     }
+    void OnCollisionEnter(Collision collision){
+        if(collision.gameObject.CompareTag("Player")){
 
+        }
+    }
     void PCharacters(){
 
     }
