@@ -1610,7 +1610,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 83d38ac748dbd274cbd0a975ce0075a6, type: 3}
       propertyPath: m_TagString
-      value: Player
+      value: Finn
       objectReference: {fileID: 0}
     - target: {fileID: 1082271958561512970, guid: 83d38ac748dbd274cbd0a975ce0075a6, type: 3}
       propertyPath: m_Layer
@@ -2697,7 +2697,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 290000c23e6ac9145b89ef02e1358b03, type: 3}
       propertyPath: m_TagString
-      value: Player
+      value: Bubblegum
       objectReference: {fileID: 0}
     - target: {fileID: 1082271958561512970, guid: 290000c23e6ac9145b89ef02e1358b03, type: 3}
       propertyPath: m_Layer

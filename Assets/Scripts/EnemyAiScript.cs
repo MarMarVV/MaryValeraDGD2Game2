@@ -40,10 +40,15 @@ public class EnemyAiScript : MonoBehaviour
     }
     void OnCollisionEnter(Collision collision){
         Debug.Log("Collided with Enemy Object");
-        if(collision.gameObject.CompareTag("Player")){
-            PlayerStateScript.Health -=Dmg;
+        if(collision.gameObject.CompareTag("Finn")){
+            PlayerStateScript.FinnsHealth -=Dmg;
 
-            Debug.Log("The playable character health went down by " +Dmg + " and is " +PlayerStateScript.Health);
+            Debug.Log("The playable character health went down by " +Dmg + " and is " +PlayerStateScript.FinnsHealth);
+        }
+        if(collision.gameObject.CompareTag("Bubblegum")){
+            PlayerStateScript.BubblegumHealth -=Dmg;
+
+            Debug.Log("The playable character health went down by " +Dmg + " and is " +PlayerStateScript.BubblegumHealth);
         }
     }
     void PCharacters(){
