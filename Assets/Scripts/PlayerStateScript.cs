@@ -48,7 +48,7 @@ public class PlayerStateScript : MonoBehaviour
         CState = CharacterState.None;
 //if (Character Selected){If keypress{animate your player character} Run specific control script, Establish character state}
 if(PlayerMoveScript.Index ==1){
-     FinnsHealth = 100 - Health;
+     FinnsHealth = FinnsHealth - Health;
      PState = PlayerState.FinnIdle;
     
     //Switch Statement
@@ -79,7 +79,7 @@ if(PlayerMoveScript.Index ==1){
         CState = CharacterState.Finn;
 }
 if(PlayerMoveScript.Index ==0){
-     BubblegumHealth = 100 - Health;
+     BubblegumHealth = BubblegumHealth - Health;
      PState = PlayerState.BubbleGumIdle;
     //Switch Statement
     if (Keyboard.current.spaceKey.isPressed)
@@ -356,7 +356,10 @@ if(PlayerMoveScript.Index ==0){
         Atk = 7;
         Def = 1000;
         Spd = 10;
-        Health = 550;
+        Health = Health;
+        
+        BubblegumHealth = 250;
+
 
         //Quick Press = Jelly Bean attack
         //Hold down for slightly longer = Jelly Bean Beam
