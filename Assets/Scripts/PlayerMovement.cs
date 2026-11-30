@@ -60,7 +60,7 @@ public class PlayerMovement : MonoBehaviour
        Cursor.visible= false;
        //Cursor.lockState = CursorLockMode.Locked;
     //PlayerObject + Camera Position Respective to PlayableCharacter
-    PlayerObject.transform.position = new Vector3(Player.transform.position.x -15f,Player.transform.position.y +12.28f, Player.transform.position.z);
+    PlayerObject.transform.position = new Vector3(Player.transform.position.x,Player.transform.position.y +12.28f, Player.transform.position.z);
     Player.transform.rotation = Quaternion.Euler(0,MouseY,0);
 
   //  PlayerPOV.transform. = CharactersEyes
