@@ -51,8 +51,21 @@ public class PlayerStateScript : MonoBehaviour
         NPCAnimationTimer += Time.deltaTime;
         Debug.Log(NPCAnimationTimer);
 
-     //   if(FinnsHealth < 100)
-     //   if(FinnsHealth < 50)
+       if(FinnsHealth < 100 && FinnsHealth > 50){
+           FinnLife2.SetActive(false);
+        }
+        if(FinnsHealth < 50 && FinnsHealth > 1){
+           FinnLife1.SetActive(false);
+        }
+        if(BubblegumHealth < 160 && BubblegumHealth > 80){
+           BubbleLife2.SetActive(false);
+        }
+        if(BubblegumHealth < 80 && BubblegumHealth > 1){
+           BubbleLife1.SetActive(false);
+        }
+        if(BubblegumHealth < 0){
+           BubbleLife.SetActive(false);
+        }
 
 
         //Base States Null

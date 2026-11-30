@@ -514,6 +514,12 @@ MonoBehaviour:
   BubblegumHealth: 250
   NPCAnimationTimer: 0
   TargetObject: {fileID: 348331688}
+  FinnLife: {fileID: 1282580254}
+  FinnLife1: {fileID: 1899943905}
+  FinnLife2: {fileID: 187847351}
+  BubbleLife: {fileID: 94882453}
+  BubbleLife1: {fileID: 1362663543}
+  BubbleLife2: {fileID: 1351308213}
   FinnAI: {fileID: 484395117}
   BubblegumAI: {fileID: 1738150346}
   AnimationCurrent: {fileID: 5866666021909216657, guid: 290000c23e6ac9145b89ef02e1358b03, type: 3}
@@ -1786,6 +1792,12 @@ MonoBehaviour:
   BubblegumHealth: 0
   NPCAnimationTimer: 5
   TargetObject: {fileID: 348331688}
+  FinnLife: {fileID: 1282580254}
+  FinnLife1: {fileID: 1899943905}
+  FinnLife2: {fileID: 187847351}
+  BubbleLife: {fileID: 94882453}
+  BubbleLife1: {fileID: 1362663543}
+  BubbleLife2: {fileID: 1351308213}
   FinnAI: {fileID: 484395117}
   BubblegumAI: {fileID: 1738150346}
   AnimationCurrent: {fileID: 5866666021909216657, guid: 83d38ac748dbd274cbd0a975ce0075a6, type: 3}
@@ -3098,6 +3110,12 @@ MonoBehaviour:
   BubblegumHealth: 0
   NPCAnimationTimer: 5
   TargetObject: {fileID: 348331688}
+  FinnLife: {fileID: 1282580254}
+  FinnLife1: {fileID: 1899943905}
+  FinnLife2: {fileID: 187847351}
+  BubbleLife: {fileID: 94882453}
+  BubbleLife1: {fileID: 1362663543}
+  BubbleLife2: {fileID: 1351308213}
   FinnAI: {fileID: 484395117}
   BubblegumAI: {fileID: 1738150346}
   AnimationCurrent: {fileID: 5866666021909216657, guid: 290000c23e6ac9145b89ef02e1358b03, type: 3}
