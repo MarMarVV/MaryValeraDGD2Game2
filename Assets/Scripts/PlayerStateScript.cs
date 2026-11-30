@@ -9,12 +9,20 @@ public class PlayerStateScript : MonoBehaviour
     public int Def = 0;
     public int Spd = 0;
 
-    public int FinnsHealth = 100;
-    public int BubblegumHealth = 250;
+    public int FinnsHealth = 150;
+    public int BubblegumHealth = 240;
 
     public float NPCAnimationTimer = 0.0f;
 
     public GameObject TargetObject;
+
+    public GameObject FinnLife;
+    public GameObject FinnLife1;
+    public GameObject FinnLife2;
+
+    public GameObject BubbleLife;
+    public GameObject BubbleLife1;
+    public GameObject BubbleLife2;
 
     public NavMeshAgent FinnAI;
     public NavMeshAgent BubblegumAI;
@@ -42,9 +50,17 @@ public class PlayerStateScript : MonoBehaviour
     {
         NPCAnimationTimer += Time.deltaTime;
         Debug.Log(NPCAnimationTimer);
+
+     //   if(FinnsHealth < 100)
+     //   if(FinnsHealth < 50)
+
+
         //Base States Null
          PState = PlayerState.None;
         CState = CharacterState.None;
+
+
+
 //if (Character Selected){If keypress{animate your player character} Run specific control script, Establish character state}
 if(PlayerMoveScript.Index ==1){
      PState = PlayerState.FinnIdle;
