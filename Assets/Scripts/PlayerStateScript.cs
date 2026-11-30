@@ -57,6 +57,9 @@ public class PlayerStateScript : MonoBehaviour
         if(FinnsHealth < 50 && FinnsHealth > 1){
            FinnLife1.SetActive(false);
         }
+        if(FinnsHealth < 0){
+           FinnLife.SetActive(false);
+        }
         if(BubblegumHealth < 160 && BubblegumHealth > 80){
            BubbleLife2.SetActive(false);
         }

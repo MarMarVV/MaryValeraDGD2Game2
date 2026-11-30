@@ -42,14 +42,14 @@ public class EnemyAiScript : MonoBehaviour
         Debug.Log("Collided with Enemy Object");
         if(collision.gameObject.CompareTag("Finn")){
              PlayerStateScript.FinnsHealth -=Dmg;
-            Debug.Log("The playable character health went down by " +Dmg + " and is " +PlayerStateScript.FinnsHealth);
+            Debug.Log("The Finns health went down by " +Dmg + " and is " +PlayerStateScript.FinnsHealth);
 
           //  if(PlayerStateScript.PState = PlayerStateFinn)
         }
         if(collision.gameObject.CompareTag("Bubblegum")){
              PlayerStateScript.BubblegumHealth -=Dmg;
 
-            Debug.Log("The playable character health went down by " +Dmg + " and is " +PlayerStateScript.BubblegumHealth);
+            Debug.Log("The BubbleGum health went down by " +Dmg + " and is " +PlayerStateScript.BubblegumHealth);
         }
     }
     void PCharacters(){
