@@ -53,10 +53,10 @@ public class PlayerMovement : MonoBehaviour
     //Mouse
        Vector2 TrackingMouse=  Mouse.current.position.ReadValue();
 
-       float MouseX = Mathf.Clamp(TrackingMouse.y,20f,30f);
+      // float MouseX = Mathf.Clamp(TrackingMouse.y,20f,30f);
        float MouseY = Mathf.Clamp(TrackingMouse.x,0f,360f);
 
-       transform.rotation = Quaternion.Euler(MouseX,MouseY,transform.rotation.z);
+       transform.rotation = Quaternion.Euler(transform.rotation.x,MouseY,transform.rotation.z);
        Cursor.visible= false;
        //Cursor.lockState = CursorLockMode.Locked;
     //PlayerObject + Camera Position Respective to PlayableCharacter
