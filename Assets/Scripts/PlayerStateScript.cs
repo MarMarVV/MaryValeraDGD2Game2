@@ -13,6 +13,7 @@ public class PlayerStateScript : MonoBehaviour
     public int BubblegumHealth = 240;
 
     public float NPCAnimationTimer = 0.0f;
+    public float InvincTimer = 2.0f;
 
     public GameObject TargetObject;
 
@@ -78,13 +79,11 @@ public class PlayerStateScript : MonoBehaviour
         //Base States Null
          PState = PlayerState.None;
          CState = CharacterState.None;
+         HState = HurtState.None;
 
 
 
 //if (Character Selected){If keypress{animate your player character} Run specific control script, Establish character state}
-if(EnemyAi.CharacterHurt ==  true){
-    HState = HurtState.Hurt;
-}
 if(PlayerMoveScript.Index ==1){
      PState = PlayerState.FinnIdle;
     
@@ -145,9 +144,12 @@ if(PlayerMoveScript.Index ==0){
          Debug.Log("BubbleGum Controls");
           CState = CharacterState.BubbleGum;
 }
-
+if(EnemyAi.CharacterHurt ==  true){
+   HState = HurtState.Hurt;
+}
         SetState(s);
         SetState(c);
+        SetState(h);
         
     }
     //Referencing Mishas Code
@@ -315,7 +317,9 @@ if(PlayerMoveScript.Index ==0){
     }
     
     public void SetState(HurtState h){
-
+        if(HState == HurtState.Hurt){
+            
+        }
     }
     //Append a state for each different character?
     //Basic Player State
