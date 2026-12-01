@@ -13,10 +13,12 @@ public class EnemyAiScript : MonoBehaviour
     public int Dmg = 5;
     public int Health = 15;
 
+    public bool CharacterHurt;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        CharacterHurt = false;
     }
 
     // Update is called once per frame
@@ -48,7 +50,7 @@ public class EnemyAiScript : MonoBehaviour
         }
         if(collision.gameObject.CompareTag("Bubblegum")){
              PlayerStateScript.BubblegumHealth -=Dmg;
-
+            CharacterHurt = true;
             Debug.Log("The BubbleGum health went down by " +Dmg + " and is " +PlayerStateScript.BubblegumHealth);
         }
     }

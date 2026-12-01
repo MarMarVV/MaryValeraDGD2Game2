@@ -30,14 +30,18 @@ public class PlayerStateScript : MonoBehaviour
     //Need a defult that update running setstate can refer to 
     PlayerState s = PlayerState.None;
     CharacterState c = CharacterState.None;
+    HurtState h = HurtState.None;
+
     //Goal: Have state machine swap animations which reference not only finn but the other characters as well
     //Reference different inputs from a state machine , oncollision swaps characters.
 
     public Animator AnimationCurrent;
     public PlayerState PState;
     public CharacterState CState;
+    public HurtState HState;
 
     public PlayerMovement PlayerMoveScript;
+    public EnemyAiScript EnemyAi;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -73,11 +77,14 @@ public class PlayerStateScript : MonoBehaviour
 
         //Base States Null
          PState = PlayerState.None;
-        CState = CharacterState.None;
+         CState = CharacterState.None;
 
 
 
 //if (Character Selected){If keypress{animate your player character} Run specific control script, Establish character state}
+if(EnemyAi.CharacterHurt ==  true){
+    HState = HurtState.Hurt;
+}
 if(PlayerMoveScript.Index ==1){
      PState = PlayerState.FinnIdle;
     
@@ -307,7 +314,9 @@ if(PlayerMoveScript.Index ==0){
         }
     }
     
+    public void SetState(HurtState h){
 
+    }
     //Append a state for each different character?
     //Basic Player State
     public enum PlayerState
@@ -335,8 +344,6 @@ if(PlayerMoveScript.Index ==0){
 
         BubbleGumAttack1 = 19,
         BubbleGumAttack2 = 20,
-
-
     }
     //Specialized PlayerState
     public enum CharacterState
@@ -347,6 +354,12 @@ if(PlayerMoveScript.Index ==0){
         BubbleGum = 3,
         IceKing = 4,
 
+    }
+
+    public enum HurtState
+    {
+        None = 0,
+        Hurt = 1,
     }
 
     public void FinnsControls()
