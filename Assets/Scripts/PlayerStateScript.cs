@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.AI;
+using System.Collections;
 //This script is meant to control finns movement and animation states and in game abilities. It likely will reference a Input Swap script which swtiches input states.
 public class PlayerStateScript : MonoBehaviour
 {
@@ -27,6 +28,8 @@ public class PlayerStateScript : MonoBehaviour
 
     public NavMeshAgent FinnAI;
     public NavMeshAgent BubblegumAI;
+
+    public Material HurtMaterial;
 
     //Need a defult that update running setstate can refer to 
     PlayerState s = PlayerState.None;
@@ -318,7 +321,13 @@ if(EnemyAi.CharacterHurt ==  true){
     
     public void SetState(HurtState h){
         if(HState == HurtState.Hurt){
-            
+            //int Timer = 10;
+            //Timer -= Time.deltaTime;
+            //if(Timer % 2 == 0){
+            //} else {PlayerMaterial = CharacterMaterial}
+            //Figureout which player is being played
+            // PlayerMaterials = HurtMaterial;
+            //if()
         }
     }
     //Append a state for each different character?
