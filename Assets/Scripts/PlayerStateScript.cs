@@ -29,6 +29,8 @@ public class PlayerStateScript : MonoBehaviour
     public NavMeshAgent FinnAI;
     public NavMeshAgent BubblegumAI;
 
+    public Material[] PlayerMaterials;
+    public Material[] CharacterMaterials;
     public Material HurtMaterial;
 
     //Need a defult that update running setstate can refer to 
