@@ -11,7 +11,7 @@ public class PlayerMovement : MonoBehaviour
     public Camera CharactersEyes;
     public GameObject PlayerObject;
 
-    public Material HurtMaterial;
+    public EnemyAiScript EnemyScr;
     
     public float Spd = 2.0f;
     public int Index = 0;
@@ -32,6 +32,7 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        isHurt = EnemyScr.CharacterHurt;
         //CharacterSelection
         if(Keyboard.current.eKey.wasPressedThisFrame){
                 Player = PlayableCharacters[Index];
