@@ -13,6 +13,8 @@ public class PlayerMovement : MonoBehaviour
     
     public float Spd = 2.0f;
     public int Index = 0;
+
+    public bool isJumping = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -33,6 +35,11 @@ public class PlayerMovement : MonoBehaviour
             }
         }
         //Player Movement
+        if (Keyboard.current.spaceKey.isPressed){
+            isJumping = true; 
+        } else {
+            isJumping = false;
+        }
         if (Keyboard.current.wKey.isPressed)
         {
             Player.transform.position = new Vector3(Player.transform.position.x + 0.1f*Spd, Player.transform.position.y, Player.transform.position.z);
@@ -54,7 +61,13 @@ public class PlayerMovement : MonoBehaviour
        Vector2 TrackingMouse=  Mouse.current.position.ReadValue();
 
       // float MouseX = Mathf.Clamp(TrackingMouse.y,20f,30f);
-       float MouseY = Mathf.Clamp(TrackingMouse.x,0f,360f);
+      //Need to adjust for when mouse hits the edge of the screen.
+       float MouseY = Mathf.Clamp(TrackingMouse.x,Mathf.NegativeInfinity,Mathf.Infinity);
+       if(TrackingMouse.x <= 360){
+       // TrackingMouse.x = 0;
+        
+        
+       }
 
        transform.rotation = Quaternion.Euler(transform.rotation.x,MouseY,transform.rotation.z);
        Cursor.visible= false;
