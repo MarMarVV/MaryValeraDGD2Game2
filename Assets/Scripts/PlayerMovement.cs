@@ -14,7 +14,12 @@ public class PlayerMovement : MonoBehaviour
     public float Spd = 2.0f;
     public int Index = 0;
 
+    public float Timer = 2.5f;
+
     public bool isJumping = false;
+    public bool isHurt = false;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -56,6 +61,17 @@ public class PlayerMovement : MonoBehaviour
         {
             Player.transform.position = new Vector3(Player.transform.position.x, Player.transform.position.y, Player.transform.position.z - 0.1f*Spd);
         }
+        if(isJumping == true) {
+           // isJumping == false;
+        } 
+        if(isHurt == true){
+            Timer -= Time.deltaTime;
+            if(Timer <=0){
+                Timer = 1f;
+                isHurt = false;
+            }
+        }
+    
 
     //Mouse
        Vector2 TrackingMouse=  Mouse.current.position.ReadValue();

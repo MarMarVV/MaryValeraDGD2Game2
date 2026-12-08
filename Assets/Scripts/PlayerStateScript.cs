@@ -26,6 +26,9 @@ public class PlayerStateScript : MonoBehaviour
     public GameObject BubbleLife1;
     public GameObject BubbleLife2;
 
+    public float FinnStunnedTimer = 2.5f;
+    public float BubbleGumStunnedTimer = 2.5f;
+
     public NavMeshAgent FinnAI;
     public NavMeshAgent BubblegumAI;
 
