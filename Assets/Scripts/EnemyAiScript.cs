@@ -15,6 +15,11 @@ public class EnemyAiScript : MonoBehaviour
 
     public bool CharacterHurt;
 
+    public class Frogs{
+      //  Dmg = 10;
+      //  Health = 20;
+        
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
