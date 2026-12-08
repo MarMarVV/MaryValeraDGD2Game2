@@ -10,6 +10,8 @@ public class PlayerMovement : MonoBehaviour
     public Camera PlayerPOV;
     public Camera CharactersEyes;
     public GameObject PlayerObject;
+
+    public Material HurtMaterial;
     
     public float Spd = 2.0f;
     public int Index = 0;
