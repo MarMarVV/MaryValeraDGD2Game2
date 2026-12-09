@@ -50,19 +50,19 @@ public class PlayerMovement : MonoBehaviour
         }
         if (Keyboard.current.wKey.isPressed)
         {
-            Player.transform.position = new Vector3(Player.transform.position.x + 0.1f*Spd, Player.transform.position.y, Player.transform.position.z);
+            Player.transform.position += Player.transform.forward *Spd *10*Time.deltaTime;
         }
         if (Keyboard.current.sKey.isPressed)
         {
-            Player.transform.position = new Vector3(Player.transform.position.x - 0.1f*Spd, Player.transform.position.y, Player.transform.position.z);
+            Player.transform.position -= Player.transform.forward *Spd *10*Time.deltaTime;
         }
         if (Keyboard.current.aKey.isPressed)
         {
-            Player.transform.position = new Vector3(Player.transform.position.x, Player.transform.position.y, Player.transform.position.z + 0.1f*Spd);
+            Player.transform.position -= Player.transform.right *Spd *10*Time.deltaTime;
         }
         if (Keyboard.current.dKey.isPressed)
         {
-            Player.transform.position = new Vector3(Player.transform.position.x, Player.transform.position.y, Player.transform.position.z - 0.1f*Spd);
+            Player.transform.position += Player.transform.right *Spd *10*Time.deltaTime;
         }
         if(isJumping == true) {
            // isJumping == false;
