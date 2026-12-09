@@ -29,6 +29,9 @@ public class EnemyAiScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     { 
+        if(Health <= 0){
+            gameObject.SetActive(false);
+        }
   //  GameObject PlayableCharacter = PCharacters();
 
         //FindGameObjectWithTag("PlayableCharacter")

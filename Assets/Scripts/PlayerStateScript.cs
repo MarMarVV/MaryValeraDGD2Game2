@@ -362,10 +362,15 @@ if(EnemyAi.CharacterHurt ==  true){
         if(collision.gameObject.CompareTag("Enemy")){
             Debug.Log("Collided with enemy");
             collision.gameObject.transform.position -= transform.forward * 10;
-        }
-        if(FinnIsAttacking == true || BubbleIsAttacking == true){
+
+            if(FinnIsAttacking == true || BubbleIsAttacking == true){
+                if(collision.gameObject.TryGetComponent<EnemyAiScript>(out EnemyAiScript Enemy)){
+                   Enemy.Health -= 10; 
+                }
             Debug.Log("You hit the enemy!");
         }
+        }
+
     }
     
     public void SetState(HurtState h){
