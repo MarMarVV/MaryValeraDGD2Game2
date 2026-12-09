@@ -10194,6 +10194,8 @@ MonoBehaviour:
   Spd: 0
   FinnsHealth: 100
   BubblegumHealth: 250
+  FinnIsAttacking: 0
+  BubbleIsAttacking: 0
   NPCAnimationTimer: 0
   InvincTimer: 2
   TargetObject: {fileID: 348331688}
@@ -10681,6 +10683,8 @@ MonoBehaviour:
   Enemy: {fileID: 343782933}
   FrogEyes: {fileID: 318310393}
   PlayableCharacter: {fileID: 484395112}
+  Wave1: {fileID: 0}
+  Wave2: {fileID: 1246812769}
   Dmg: 5
   Health: 15
   CharacterHurt: 0
@@ -10872,6 +10876,8 @@ MonoBehaviour:
   Enemy: {fileID: 348331689}
   FrogEyes: {fileID: 1984678145}
   PlayableCharacter: {fileID: 1738150344}
+  Wave1: {fileID: 0}
+  Wave2: {fileID: 348331688}
   Dmg: 5
   Health: 15
   CharacterHurt: 0
@@ -11063,6 +11069,8 @@ MonoBehaviour:
   Enemy: {fileID: 355026168}
   FrogEyes: {fileID: 600684798}
   PlayableCharacter: {fileID: 1738150344}
+  Wave1: {fileID: 0}
+  Wave2: {fileID: 1246812769}
   Dmg: 5
   Health: 15
   CharacterHurt: 0
@@ -11537,6 +11545,8 @@ MonoBehaviour:
   Spd: 0
   FinnsHealth: 0
   BubblegumHealth: 0
+  FinnIsAttacking: 0
+  BubbleIsAttacking: 0
   NPCAnimationTimer: 5
   InvincTimer: 2
   TargetObject: {fileID: 348331688}
@@ -16831,6 +16841,70 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 972843035}
   m_CullTransparentMesh: 1
+--- !u!1001 &976409396
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1246812770}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -9.574173
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 17.38
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_Name
+      value: AdventureTimePenguin
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects:
+    - {fileID: 65702495048144492, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+    - {fileID: -8700617353114198275, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+--- !u!4 &976409397 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+  m_PrefabInstance: {fileID: 976409396}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1188877282 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6000407479487422213, guid: 83d38ac748dbd274cbd0a975ce0075a6, type: 3}
@@ -16851,7 +16925,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1246812770
 Transform:
   m_ObjectHideFlags: 0
@@ -16864,7 +16938,11 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 976409397}
+  - {fileID: 1716360412}
+  - {fileID: 1458441568}
+  - {fileID: 1972717257}
   m_Father: {fileID: 1332686681}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1282580254
@@ -31780,6 +31858,70 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!1001 &1458441567
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1246812770}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -9.574173
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -8.978201
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_Name
+      value: AdventureTimePenguin (2)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects:
+    - {fileID: 65702495048144492, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+    - {fileID: -8700617353114198275, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+--- !u!4 &1458441568 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+  m_PrefabInstance: {fileID: 1458441567}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1650696898
 GameObject:
   m_ObjectHideFlags: 0
@@ -31889,6 +32031,70 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1001 &1716360411
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1246812770}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -9.574173
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -28.9
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_Name
+      value: AdventureTimePenguin (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects:
+    - {fileID: 65702495048144492, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+    - {fileID: -8700617353114198275, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+--- !u!4 &1716360412 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+  m_PrefabInstance: {fileID: 1716360411}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1738150340
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32160,6 +32366,8 @@ MonoBehaviour:
   Spd: 0
   FinnsHealth: 0
   BubblegumHealth: 0
+  FinnIsAttacking: 0
+  BubbleIsAttacking: 0
   NPCAnimationTimer: 5
   InvincTimer: 2
   TargetObject: {fileID: 348331688}
@@ -42358,6 +42566,70 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!1001 &1972717256
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1246812770}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -9.574173
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -50.9
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+      propertyPath: m_Name
+      value: AdventureTimePenguin (3)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects:
+    - {fileID: 65702495048144492, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+    - {fileID: -8700617353114198275, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+--- !u!4 &1972717257 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: fd3940330d66bce4f8bf84f14b5bf6c7, type: 3}
+  m_PrefabInstance: {fileID: 1972717256}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1984678141
 GameObject:
   m_ObjectHideFlags: 0
@@ -42722,6 +42994,8 @@ MonoBehaviour:
   Enemy: {fileID: 2133764293}
   FrogEyes: {fileID: 962081193}
   PlayableCharacter: {fileID: 484395112}
+  Wave1: {fileID: 0}
+  Wave2: {fileID: 1246812769}
   Dmg: 5
   Health: 15
   CharacterHurt: 0

@@ -10,6 +10,9 @@ public class EnemyAiScript : MonoBehaviour
     public Transform PlayableCharacter;
     public RaycastHit RayHit;
 
+    public GameObject Wave1;
+    public GameObject Wave2;
+
     public int Dmg = 5;
     public int Health = 15;
 
@@ -20,9 +23,24 @@ public class EnemyAiScript : MonoBehaviour
       //  Health = 20;
         
     }
+    public class Penguins{
+      //  Dmg = 10;
+      //  Health = 20;
+        
+    }
+    public class ZombieCandy{
+      //  Dmg = 10;
+      //  Health = 20;
+        
+    }
+    public class HitMan{
+      //  Dmg = 10;
+      //  Health = 20;
+        
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
-    {
+    { 
         CharacterHurt = false;
     }
 
@@ -32,6 +50,12 @@ public class EnemyAiScript : MonoBehaviour
         if(Health <= 0){
             gameObject.SetActive(false);
         }
+         //From Unity Documentation "FindGameObjectsWithTag"
+        GameObject[] EnemiesInBattle;
+        EnemiesInBattle = GameObject.FindGameObjectsWithTag("Enemy");
+        if(EnemiesInBattle.Length == 0){
+            Wave2.SetActive(true);
+         }
   //  GameObject PlayableCharacter = PCharacters();
 
         //FindGameObjectWithTag("PlayableCharacter")
