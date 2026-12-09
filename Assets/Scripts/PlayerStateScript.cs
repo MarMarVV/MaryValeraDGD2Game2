@@ -343,6 +343,15 @@ if(EnemyAi.CharacterHurt ==  true){
            //AnimationCurrent.Play("SwordSwipe");
         }
     }
+    void OnCollisionEnter(Collision collision){
+        if(collision.gameObject.CompareTag("Enemy")){
+            Debug.Log("Collided with enemy");
+            collision.gameObject.transform.position -= transform.forward * 10;
+        }
+        if(AnimationCurrent.Play("FinnAttack1") || AnimationCurrent.Play("FinnAttack2") || AnimationCurrent.Play("BubbleGumAttack1") || AnimationCurrent.Play("BubbleGumAttack2")){
+            Debug.Log("You hit the enemy!");
+        }
+    }
     
     public void SetState(HurtState h){
         if(HState == HurtState.Hurt){
