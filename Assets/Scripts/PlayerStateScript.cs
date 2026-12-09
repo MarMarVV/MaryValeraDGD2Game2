@@ -13,6 +13,9 @@ public class PlayerStateScript : MonoBehaviour
     public int FinnsHealth = 150;
     public int BubblegumHealth = 240;
 
+    public bool FinnIsAttacking = false;
+    public bool BubbleIsAttacking = false;
+
     public float NPCAnimationTimer = 0.0f;
     public float InvincTimer = 2.0f;
 
@@ -187,6 +190,7 @@ if(EnemyAi.CharacterHurt ==  true){
         if(PState == PlayerState.FinnIdle)
         {
             AnimationCurrent.Play("FinnIdle");
+            FinnIsAttacking = false;
             AnimationCurrent.SetBool("FisRunning", false);
              AnimationCurrent.SetBool("FisJumping", false);
               AnimationCurrent.SetBool("FisAttack1", false);
@@ -195,6 +199,7 @@ if(EnemyAi.CharacterHurt ==  true){
         if (PState == PlayerState.FinnWalking)
         {
             AnimationCurrent.Play("FinnWalking");
+            FinnIsAttacking = false;
              AnimationCurrent.SetBool("FisRunning", true);
              AnimationCurrent.SetBool("FisJumping", false);
               AnimationCurrent.SetBool("FisAttack1", false);
@@ -203,6 +208,7 @@ if(EnemyAi.CharacterHurt ==  true){
         if (PState == PlayerState.FinnJumping)
         {
             AnimationCurrent.Play("FinnJumping");
+            FinnIsAttacking = false;
             AnimationCurrent.SetTrigger("FJumping");
                AnimationCurrent.SetBool("FisRunning", false);
              AnimationCurrent.SetBool("FisJumping", true);
@@ -212,6 +218,7 @@ if(EnemyAi.CharacterHurt ==  true){
         if (PState == PlayerState.FinnAttack1)
         {
             AnimationCurrent.Play("FinnAttack1");
+            FinnIsAttacking = true;
              AnimationCurrent.SetBool("FisRunning", false);
              AnimationCurrent.SetBool("FisJumping", false);
              AnimationCurrent.SetBool("FisAttack1", true);
@@ -220,6 +227,7 @@ if(EnemyAi.CharacterHurt ==  true){
         if (PState == PlayerState.FinnAttack2)
         {
             AnimationCurrent.Play("FinnAttack1");
+            FinnIsAttacking = true;
              AnimationCurrent.SetBool("FisRunning", false);
              AnimationCurrent.SetBool("FisJumping", false);
              AnimationCurrent.SetBool("FisAttack1", false);
@@ -228,6 +236,7 @@ if(EnemyAi.CharacterHurt ==  true){
          if(PState == PlayerState.BubbleGumIdle)
         {
             AnimationCurrent.Play("BubbleGumIdle");
+            BubbleIsAttacking = false;
             AnimationCurrent.SetBool("BisRunning", false);
              AnimationCurrent.SetBool("BisJumping", false);
               AnimationCurrent.SetBool("BisAttack1", false);
@@ -236,6 +245,7 @@ if(EnemyAi.CharacterHurt ==  true){
         if (PState == PlayerState.BubbleGumWalking)
         {
             AnimationCurrent.Play("BubbleGumWalking");
+            BubbleIsAttacking = false;
             AnimationCurrent.SetBool("BisRunning", true);
              AnimationCurrent.SetBool("BisJumping", false);
               AnimationCurrent.SetBool("BisAttack1", false);
@@ -244,6 +254,7 @@ if(EnemyAi.CharacterHurt ==  true){
         if (PState == PlayerState.BubbleGumJumping)
         {
             AnimationCurrent.Play("BubbleGumJumping");
+            BubbleIsAttacking = false;
             AnimationCurrent.SetBool("BisRunning", false);
              AnimationCurrent.SetBool("BisJumping", true);
               AnimationCurrent.SetBool("BisAttack1", false);
@@ -252,6 +263,7 @@ if(EnemyAi.CharacterHurt ==  true){
          if (PState == PlayerState.BubbleGumAttack1)
         {
             AnimationCurrent.Play("BubbleGumAttack1");
+            BubbleIsAttacking = true;
              AnimationCurrent.SetBool("BisRunning", false);
              AnimationCurrent.SetBool("BisJumping", false);
              AnimationCurrent.SetBool("BisAttack1", true);
@@ -260,6 +272,7 @@ if(EnemyAi.CharacterHurt ==  true){
         if (PState == PlayerState.BubbleGumAttack2)
         {
             AnimationCurrent.Play("BubbleGumAttack2");
+            BubbleIsAttacking = true;
              AnimationCurrent.SetBool("BisRunning", false);
              AnimationCurrent.SetBool("BisJumping", false);
              AnimationCurrent.SetBool("BisAttack1", false);
@@ -324,6 +337,7 @@ if(EnemyAi.CharacterHurt ==  true){
             if(NPCAnimationTimer > 20.0f && NPCAnimationTimer < 30.0f){
              //when distance is closed play xyz for xyz time
                 AnimationCurrent.Play("FinnAttack1");
+                FinnIsAttacking = true;
                 AnimationCurrent.SetBool("FisRunning", false);
                 AnimationCurrent.SetBool("FisJumping", false);
                 AnimationCurrent.SetBool("FisAttack1", true);
@@ -332,6 +346,7 @@ if(EnemyAi.CharacterHurt ==  true){
             if(NPCAnimationTimer > 30.0f && NPCAnimationTimer < 40.0f){
              //Then play xyz animation 
                 AnimationCurrent.Play("FinnAttack2");
+                FinnIsAttacking = true;
                 AnimationCurrent.SetBool("FisRunning", false);
                 AnimationCurrent.SetBool("FisJumping", false);
                 AnimationCurrent.SetBool("FisAttack1", false);
@@ -348,7 +363,7 @@ if(EnemyAi.CharacterHurt ==  true){
             Debug.Log("Collided with enemy");
             collision.gameObject.transform.position -= transform.forward * 10;
         }
-        if(AnimationCurrent.Play("FinnAttack1") || AnimationCurrent.Play("FinnAttack2") || AnimationCurrent.Play("BubbleGumAttack1") || AnimationCurrent.Play("BubbleGumAttack2")){
+        if(FinnIsAttacking == true || BubbleIsAttacking == true){
             Debug.Log("You hit the enemy!");
         }
     }
