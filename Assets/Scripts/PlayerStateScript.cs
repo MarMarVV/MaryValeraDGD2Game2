@@ -45,6 +45,7 @@ public class PlayerStateScript : MonoBehaviour
     //Reference different inputs from a state machine , oncollision swaps characters.
 
     public Animator AnimationCurrent;
+    public ParticleSystem PartSys;
     public PlayerState PState;
     public CharacterState CState;
     public HurtState HState;
@@ -56,6 +57,8 @@ public class PlayerStateScript : MonoBehaviour
     void Start()
     {
         AnimationCurrent = GetComponent<Animator>();
+        FinnLife.GetComponent<ParticleSystem>();
+        FinnLife.GetComponent<ParticleSystem>().Stop();
     }
 
     // Update is called once per frame
@@ -326,6 +329,7 @@ if(EnemyAi.CharacterHurt ==  true){
     
     public void SetState(HurtState h){
         if(HState == HurtState.Hurt){
+            FinnLife.GetComponent<ParticleSystem>().Play();
             //int Timer = 10;
             //Timer -= Time.deltaTime;
             //if(Timer % 2 == 0){
