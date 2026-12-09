@@ -27,6 +27,12 @@ public class PlayerMovement : MonoBehaviour
     {
         PlayableCharacters.Add(Finn);
         PlayableCharacters.Add(Bubblegum);
+
+        Finn.GetComponent<ParticleSystem>();
+        Finn.GetComponent<ParticleSystem>().Stop();
+
+        Bubblegum.GetComponent<ParticleSystem>();
+        Bubblegum.GetComponent<ParticleSystem>().Stop();
     }
 
     // Update is called once per frame
@@ -68,10 +74,14 @@ public class PlayerMovement : MonoBehaviour
            // isJumping == false;
         } 
         if(isHurt == true){
+            Player.GetComponent<ParticleSystem>().Play();
             Timer -= Time.deltaTime;
             if(Timer <=0){
                 Timer = 1f;
                 isHurt = false;
+                Player.GetComponent<ParticleSystem>().Stop();
+                Finn.GetComponent<ParticleSystem>().Stop();
+                Bubblegum.GetComponent<ParticleSystem>().Stop();
             }
         }
     
