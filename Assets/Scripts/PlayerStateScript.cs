@@ -57,13 +57,30 @@ public class PlayerStateScript : MonoBehaviour
     void Start()
     {
         AnimationCurrent = GetComponent<Animator>();
+
         FinnLife.GetComponent<ParticleSystem>();
         FinnLife.GetComponent<ParticleSystem>().Stop();
+
+        FinnLife1.GetComponent<ParticleSystem>();
+        FinnLife1.GetComponent<ParticleSystem>().Stop();
+
+        FinnLife2.GetComponent<ParticleSystem>();
+        FinnLife2.GetComponent<ParticleSystem>().Stop();
+
+        BubbleLife.GetComponent<ParticleSystem>();
+        BubbleLife.GetComponent<ParticleSystem>().Stop();
+
+        BubbleLife1.GetComponent<ParticleSystem>();
+        BubbleLife1.GetComponent<ParticleSystem>().Stop();
+
+        BubbleLife2.GetComponent<ParticleSystem>();
+        BubbleLife2.GetComponent<ParticleSystem>().Stop();
     }
 
     // Update is called once per frame
     void Update()
     {
+        //FinnHurt Var = Heart2GetComp, in each statement make this switch which heart bleeds.
         NPCAnimationTimer += Time.deltaTime;
         Debug.Log(NPCAnimationTimer);
 
