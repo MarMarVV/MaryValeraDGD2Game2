@@ -11512,7 +11512,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.02, y: 0.019999996, z: 0.029545194}
+  m_Size: {x: 0.02, y: 0.019999996, z: 0.15}
   m_Center: {x: 0, y: -0.000000014901161, z: 0.004772599}
 --- !u!114 &430865598
 MonoBehaviour:
@@ -16739,7 +16739,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &493466189
 Transform:
   m_ObjectHideFlags: 0
@@ -16972,7 +16972,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.02, y: 0.019999996, z: 0.029545194}
+  m_Size: {x: 0.02, y: 0.019999996, z: 0.15}
   m_Center: {x: 0, y: -0.0000000037252903, z: 0.0047726}
 --- !u!114 &832331911
 MonoBehaviour:
@@ -17824,7 +17824,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.02, y: 0.019999996, z: 0.029545194}
+  m_Size: {x: 0.02, y: 0.019999996, z: 0.15}
   m_Center: {x: 0, y: 0, z: 0.0047726}
 --- !u!114 &1170762818
 MonoBehaviour:
@@ -33035,7 +33035,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1461560812
 Transform:
   m_ObjectHideFlags: 0
@@ -38616,7 +38616,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.02, y: 0.019999996, z: 0.029545194}
+  m_Size: {x: 0.02, y: 0.019999996, z: 0.15}
   m_Center: {x: 0, y: 0, z: 0.004772599}
 --- !u!114 &1756333053
 MonoBehaviour:
@@ -44512,7 +44512,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2123656545
 Transform:
   m_ObjectHideFlags: 0
