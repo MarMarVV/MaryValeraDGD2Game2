@@ -19,8 +19,8 @@ public class EnemyAiScript : MonoBehaviour
     public bool CharacterHurt;
 
     public class Frogs{
-      //  Dmg = 10;
-      //  Health = 20;
+      public int FDmg = 10;
+      public int FHealth = 20;
         
     }
     public class Penguins{
