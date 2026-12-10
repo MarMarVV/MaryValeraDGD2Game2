@@ -87,22 +87,34 @@ public class PlayerStateScript : MonoBehaviour
         NPCAnimationTimer += Time.deltaTime;
         Debug.Log(NPCAnimationTimer);
 
-       if(FinnsHealth < 100 && FinnsHealth > 50){
-           FinnLife2.SetActive(false);
+       if(FinnsHealth < 150 && FinnsHealth > 100){
+           FinnLife2.GetComponent<ParticleSystem>().Play();
         }
-        if(FinnsHealth < 50 && FinnsHealth > 1){
-           FinnLife1.SetActive(false);
+        if(FinnsHealth < 100 && FinnsHealth > 50){
+            FinnLife2.SetActive(false);
+            FinnLife1.GetComponent<ParticleSystem>().Play();   
         }
-        if(FinnsHealth < 0){
+        if(FinnsHealth < 50 && FinnsHealth > 0){
+            FinnLife1.SetActive(false);
+            FinnLife.GetComponent<ParticleSystem>().Play();
+        }
+        if(FinnsHealth <= 0){
            FinnLife.SetActive(false);
+        }
+
+        
+        if(BubblegumHealth < 240 && BubblegumHealth > 160){
+           BubbleLife2.GetComponent<ParticleSystem>().Play();
         }
         if(BubblegumHealth < 160 && BubblegumHealth > 80){
            BubbleLife2.SetActive(false);
+           BubbleLife1.GetComponent<ParticleSystem>().Play();
         }
-        if(BubblegumHealth < 80 && BubblegumHealth > 1){
+        if(BubblegumHealth < 80 && BubblegumHealth > 0){
            BubbleLife1.SetActive(false);
+           BubbleLife.GetComponent<ParticleSystem>().Play();
         }
-        if(BubblegumHealth < 0){
+        if(BubblegumHealth <= 0){
            BubbleLife.SetActive(false);
         }
 
@@ -375,7 +387,6 @@ if(EnemyAi.CharacterHurt ==  true){
     
     public void SetState(HurtState h){
         if(HState == HurtState.Hurt){
-            FinnLife.GetComponent<ParticleSystem>().Play();
             //int Timer = 10;
             //Timer -= Time.deltaTime;
             //if(Timer % 2 == 0){

@@ -10372,7 +10372,7 @@ MonoBehaviour:
   Atk: 0
   Def: 0
   Spd: 0
-  FinnsHealth: 100
+  FinnsHealth: 150
   BubblegumHealth: 250
   FinnIsAttacking: 0
   BubbleIsAttacking: 0
@@ -11824,8 +11824,8 @@ MonoBehaviour:
   Atk: 0
   Def: 0
   Spd: 0
-  FinnsHealth: 0
-  BubblegumHealth: 0
+  FinnsHealth: 150
+  BubblegumHealth: 250
   FinnIsAttacking: 0
   BubbleIsAttacking: 0
   NPCAnimationTimer: 5
@@ -33611,8 +33611,8 @@ MonoBehaviour:
   Atk: 0
   Def: 0
   Spd: 0
-  FinnsHealth: 0
-  BubblegumHealth: 0
+  FinnsHealth: 150
+  BubblegumHealth: 250
   FinnIsAttacking: 0
   BubbleIsAttacking: 0
   NPCAnimationTimer: 5
