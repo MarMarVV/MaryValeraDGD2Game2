@@ -12,6 +12,8 @@ public class PlayerStateScript : MonoBehaviour
 
     public int FinnsHealth = 150;
     public int BubblegumHealth = 240;
+    public int FParticleCount = 0;
+    public int BParticleCount = 0;
 
     public bool FinnIsAttacking = false;
     public bool BubbleIsAttacking = false;
@@ -88,15 +90,15 @@ public class PlayerStateScript : MonoBehaviour
         Debug.Log(NPCAnimationTimer);
 
        if(FinnsHealth < 150 && FinnsHealth > 100){
-           FinnLife2.GetComponent<ParticleSystem>().Play();
+           FParticleCount = 1;
         }
         if(FinnsHealth < 100 && FinnsHealth > 50){
-            FinnLife2.SetActive(false);
-            FinnLife1.GetComponent<ParticleSystem>().Play();   
+            FParticleCount = 2;
+            FinnLife2.SetActive(false);   
         }
         if(FinnsHealth < 50 && FinnsHealth > 0){
+            FParticleCount = 3;
             FinnLife1.SetActive(false);
-            FinnLife.GetComponent<ParticleSystem>().Play();
         }
         if(FinnsHealth <= 0){
            FinnLife.SetActive(false);
@@ -194,6 +196,17 @@ if(EnemyAi.CharacterHurt ==  true){
         SetState(c);
         SetState(h);
         
+}
+    public void HeartParticleFunc(){
+        if(FParticleCount == 1){
+            FinnLife2.GetComponent<ParticleSystem>().Play();
+        }
+        if(FParticleCount == 2){
+            FinnLife1.GetComponent<ParticleSystem>().Play();
+        }
+        if(FParticleCount == 3){
+            FinnLife.GetComponent<ParticleSystem>().Play();
+        }
     }
     //Referencing Mishas Code
     public void SetState(PlayerState s)
@@ -291,7 +304,7 @@ if(EnemyAi.CharacterHurt ==  true){
              AnimationCurrent.SetBool("BisAttack2", true);
         }
     }
-    
+
     public void SetState(CharacterState c)
     {
         //NPC Behavior
