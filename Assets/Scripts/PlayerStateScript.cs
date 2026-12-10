@@ -14,6 +14,8 @@ public class PlayerStateScript : MonoBehaviour
     public int BubblegumHealth = 240;
     public int FParticleCount = 0;
     public int BParticleCount = 0;
+    public bool FinnHurt = false;
+    public bool BubbleHurt = false;
 
     public bool FinnIsAttacking = false;
     public bool BubbleIsAttacking = false;
@@ -90,7 +92,10 @@ public class PlayerStateScript : MonoBehaviour
         Debug.Log(NPCAnimationTimer);
 
        if(FinnsHealth < 150 && FinnsHealth > 100){
-           FParticleCount = 1;
+         FinnHurt = true;
+            if(FinnHurt == true){
+                FParticleCount = 1;
+            }
         }
         if(FinnsHealth < 100 && FinnsHealth > 50){
             FParticleCount = 2;
@@ -195,16 +200,21 @@ if(EnemyAi.CharacterHurt ==  true){
         SetState(s);
         SetState(c);
         SetState(h);
-        
+
+HeartParticleFunc();   
 }
     public void HeartParticleFunc(){
+        Debug.Log("HeartPart");
         if(FParticleCount == 1){
+            Debug.Log("FPart1");
             FinnLife2.GetComponent<ParticleSystem>().Play();
         }
         if(FParticleCount == 2){
+            Debug.Log("FPart2");
             FinnLife1.GetComponent<ParticleSystem>().Play();
         }
         if(FParticleCount == 3){
+            Debug.Log("FPart3");
             FinnLife.GetComponent<ParticleSystem>().Play();
         }
     }
