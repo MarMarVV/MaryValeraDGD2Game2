@@ -11919,7 +11919,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Size: {x: 4.3, y: 16.5, z: 4.96}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!199 &484395121
 ParticleSystemRenderer:
@@ -33733,7 +33733,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Size: {x: 2, y: 7.22, z: 1.58}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!199 &1738150348
 ParticleSystemRenderer:
